@@ -16,3 +16,7 @@ On actual no-progress failure: two attempts -> ISOLATED_REDESIGN_PENDING, redesi
 ## Safety
 All new repos are PUBLIC. Never publish secrets, non-public designs, customer files or personal data.
 No paid calls, customer data export, privilege expansion, secrets, destructive database writes, force push, main merge, Production, domain, commercial release or deletion without explicit owner approval. Protect original code, backup and history. Unrun checks must be NOT_RUN; unknown implementation or verification rate must be UNASSESSED. Exact branch/SHA and paths are required for progress reporting.
+
+## RentMaru 작업 규칙
+
+원격 HEAD와 현재 브랜치를 확인하고 HANDOFF.md, STATUS.md, docs/BRANCHES.md, 담당 명세와 실제 구현을 대조한다. 독립 브랜드와 저장소 경계를 유지한다. 공개 파일·로그·테스트·이슈에 개인정보, 실제 주소, 원본 계약, 키, 타 프로젝트 비공개 자료를 남기지 않는다. 합성값과 관측값을 구별하고 근거 없는 확률·매출·수익 보장을 금한다. 수식 변경 시 RM-01~05를 재검증한다. 개발 통합과 상용 출시를 구분한다. 별도 승인 없이 main 병합, 유료 서비스, 고객 접촉, 배포와 권한 변경을 하지 않는다.

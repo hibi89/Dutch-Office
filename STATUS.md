@@ -1,5 +1,8 @@
-# STATUS — RentMaru
+# 상태 · 2027-01-01 KST
 
-Bootstrap documents exist. P1 implementation: NOT_STARTED / UNASSESSED.
-P2 verification: NOT_RUN / UNASSESSED. Production and commercial GO: HOLD.
-Request: rentmaru-20270101-01; pinned canonical SHA: 6dd2aa116b35868a7b8324db15dcd53987ed6034.
+- 설계 초안과 브라우저용 단순 비교 시제품 포함. 기본 계산은 demo/index.html에 있다.
+- 향후 구현 대상은 월별 원장, 원천 연결, 수요·시설·부담 검증, 공유용 보고서다.
+- 브라우저별 검증, 외부 데이터 연동, 독립 감사, 실거래·장기 효과 검증은 NOT_RUN.
+- 구현률·검증률은 UNASSESSED. 유료 판매와 운영 배포는 미시작.
+
+초기화 기준 94131e7ef57144c6b192699a15e3aae6fbcd24ce. 로컬 Node 모의 DOM에서 RM-01~05의 계산과 오류 처리 확인. 실제 브라우저 입력 및 렌더링은 미검증.

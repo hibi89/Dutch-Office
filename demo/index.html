@@ -1,0 +1,92 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RentMaru | 부산 상가 임대 전략 설계서</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f5;color:#172f40;font:16px/1.78 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:960px;margin:auto;padding:24px}header,section{background:white;padding:clamp(20px,5vw,52px);margin-bottom:16px;border-radius:14px}header{background:#102e43;color:white}small,b,a,h3{color:#006f69}header small{color:#83ebcf;letter-spacing:2px}h1,h2,h3{line-height:1.35;letter-spacing:-.04em}h1{font-size:clamp(28px,5vw,48px)}h2{margin-top:0}h3{margin-top:1.7em}aside{background:#e5f6f1;border-left:4px solid #008678;padding:18px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:11px 7px;border-bottom:1px solid #d6e1e7;vertical-align:top}th{background:#edf3f6}td:first-child{font-weight:bold;width:22%}input{width:100%;max-width:96px;border:1px solid #9aadb9;border-radius:5px;font:inherit;padding:4px;color:#075893;background:#f6fbff}button{cursor:pointer;border:0;padding:9px 14px;background:#10665e;color:white;border-radius:6px}nav a{color:#a8f7e6;margin-right:16px;display:inline-block}#calc td:first-child{width:34%}#result{font-weight:bold}a{overflow-wrap:anywhere}footer{padding:16px}li{margin:.5em 0}@media(max-width:580px){main{padding:6px}section{padding:18px 12px}td,th{padding:6px 3px;font-size:13px}input{padding:2px;width:100%}}@media print{main{padding:0}body{background:white;font-size:11pt}section{break-before:page;padding:8px}header{background:white;color:#173042}nav,button{display:none}tr,aside,h3{break-inside:avoid}h3{break-after:avoid}}
+</style><main>
+<header><small>RentMaru　/　BUSAN　·　2027.01.01　/　V1</small>
+<h1>상가가 비었을 때,<br>어떤 조건으로 누구를 기다릴까?</h1>
+<p>건물주를 위한 호실별 임대 전략 서비스 사업 설계서<br>가칭 LeasePlan　·　부산 1층 근린상가 실험안</p>
+<nav><a href="#calc">조건 계산기</a><a href="#sample">납품 예시</a><a href="#data">분석 설계</a><a href="#pilot">첫 30일</a></nav></header>
+<section><h2>01　첫 구매자가 결정을 내리는 순간</h2>
+<p>한 달 넘게 공실인 1층 점포. 중개사에게서 “월세를 조금 내리면 어떨까요?”라는 연락이 왔다. 건물주는 월세를 지키고 싶고 창업자는 공사 기간과 초기 현금이 걱정이다. 이때 양측이 확인할 질문은 세 가지다.</p>
+<aside>① 이 자리에서 실제 영업이 가능한 업종은 무엇인가?<br>② 월세를 고수하려면 언제까지 계약해야 유리한가?<br>③ 임차인이 감당할 수 있는 매출 조건과 공사비는 얼마인가?</aside>
+<h3>고객과 판매 시점</h3>
+<table><tr><th>역할</th><th>상황과 제안</th></tr>
+<tr><td>구매자</td><td>부산에서 직접 임대 조건을 결정하는 소형 상가 소유주. 퇴거 통보를 받았거나 30일 이상 공실이고, 아직 조건 조정이 가능한 한 호실부터 시작한다.</td></tr>
+<tr><td>소개자</td><td>공실 매물을 여러 건 맡은 지역 중개사 또는 관리회사. 임대인에게 조건 변경을 설명할 1장 요약을 제공한다. 소유주와 소개자 중 실제 결제자를 기록한다.</td></tr>
+<tr><td>임차 희망자</td><td>본인이 원할 때만 매출 가정과 고정비를 입력한다. 개별 비용은 공유하지 않고 동의한 협상 범위만 전달한다. 무상 기간이 줄어들면 늘어나는 초기 부담을 함께 표시한다.</td></tr>
+<tr><td>제외</td><td>첫 실험에서는 대형 몰, 특수시설, 권리관계가 복잡한 물건, 이미 임대 조건이 고정된 계약, 개인 신용평가 요청을 받지 않는다.</td></tr></table>
+<h3>렌트프리 아이디어를 살리는 방식</h3>
+<p>분석료는 건물주가 따로 부담한다. 무상 임대는 임대료 수취를 미루거나 포기하는 조건이므로 현금 예산처럼 계산하지 않는다. 계약 전에는 두 가지 제안을 나란히 제시한다. 초기 공사비가 크면 무상 기간을 늘리는 안, 장기 고정비가 부담이면 월세를 낮추는 안이다. 두 안이 모두 무리라면 보류도 정상적인 결과다.</p></section>
+<section id="calc"><h2>02　같은 호실의 세 가지 임대 조건</h2>
+<p>가상 사례 · 금액은 만원, 기간은 개월. 오늘부터 36개월 동안 받는 월세에서 입력한 일회성 비용을 뺀다. 파란 숫자를 바꾸면 다시 계산한다.</p>
+<form id="f"><table><thead><tr><th>변수</th><th>A 고수</th><th>B 조정</th><th>C 조기 입점</th></tr></thead><tbody id="rows"></tbody><tfoot><tr id="result"><td>36개월 합계</td><td>8,750</td><td>9,300</td><td>9,180</td></tr></tfoot></table>
+<aside id="answer" aria-live="polite">기본값에서 B가 C보다 120만원 높다. B의 공실이 한 달 늘면 C가 180만원 높다.</aside>
+<button type=reset>가상 사례로 초기화</button> <button type=button onclick="window.print()">인쇄 / PDF 저장</button></form>
+<p>합계 = 월세 × (36 − 계약 전 공실 − 무상 기간 − 추가 미수취 기간) − 일회성 비용. 추가 미수취 기간은 중도 퇴거 후 재공실과 두 번째 무상 기간 등으로, 다른 기간과 중복하지 않는다. 재계약 후 월세는 동일하다고 가정한다.</p>
+<p>공실 기간은 사용자의 가정이다. 월세 인하에 따른 계약 속도 변화는 자동으로 예측하지 않는다. 보증금 운용, 세금, 금융비용, 할인율, 관리비, 원상복구 등 미입력 비용은 제외한다. 과거 공실은 다시 빼지 않는다. 계산은 브라우저 안에서만 이뤄지며 새로 열면 초기화된다.</p>
+<h3>같은 입점일만 놓고 비교하면</h3>
+<p>월 300만원에 두 달 무료와 월 280만원에 무료 기간이 없는 계약은 입점 후 30개월에 누적 월세가 각각 8,400만원으로 같아진다. 12개월 시점에는 첫 안이 임차인에게 360만원 저렴하고, 36개월에는 두 번째 안이 120만원 저렴하다. 실제 체류기간이 중요한 이유다.</p></section>
+<section id="sample"><h2>03　고객에게 보낼 첫 장 예시</h2>
+<small>가상 호실 B-01　·　실제 부산 상권 진단 결과가 아님　·　계산기 초기값 기준</small>
+<h3>월 300만원 안은 약 3.4개월 안에 입점해야 유리합니다.</h3>
+<p>비교안 C가 한 달 안에 입점하고 한 달 무상이라면 36개월 합계는 9,180만원입니다. B는 두 달 무상 조건에서 34 − 9,180 ÷ 300 = 3.4개월이 한계입니다. 지금부터 3개월째에도 입점이 불확실하면 C의 입점 가능 시점도 다시 확인해 두 안을 갱신하십시오. 이미 경과한 기간을 소급해 선택할 수는 없습니다.</p>
+<table><tr><th>후보</th><th>호실 조건과 확인할 사항</th><th>판단</th></tr>
+<tr><td>반찬 제조·판매</td><td>주거지 귀가 동선 여부, 배기 경로, 조리 가능 여부와 공사비 견적 필요</td><td>설비 확인 전 보류</td></tr>
+<tr><td>세탁 접수점</td><td>외부 작업장 수거 차량 정차 공간과 아파트 단지 내 경쟁점 확인</td><td>현장 확인 후보</td></tr>
+<tr><td>예약제 미용실</td><td>급배수 위치, 가시성에 따른 유입 의존도, 기존 고객 이전 가능성 확인</td><td>조건부 검토</td></tr></table>
+<h3>임차인이 감당할 수 있는 조건</h3>
+<p>가령 월세 300만원, 월세 외 고정비 600만원, 변동비율 40%면 필요한 월매출은 900 ÷ 0.6 = 1,500만원이다. 객단가 1만원, 월 25일 영업 시 하루 60건이다. 실제 처리 가능량이 40건이면 비용이나 영업 구조를 변경하기 전에는 추천을 보류한다. 고정비에 대표자 목표 보수와 시설비 회수분을 넣었는지 따로 표시한다.</p>
+<aside>오늘 할 일　중개사에게 최근 문의가 무산된 사유 세 건을 묻고, 배기구와 주차 동선을 확인한다. 임차인에게는 하루 필요 주문량과 예상 공사 기간을 검토해 달라고 요청한다.</aside>
+<p>전체 납품물은 이 요약 1장, 근거 지도·업종 비교 1장, 조건별 계산표 1장, 현장 체크리스트와 출처 1장이다. 임차인용 요약에는 소유주의 협상 하한과 다른 후보자의 정보를 제외한다.</p></section>
+<section id="data"><h2>04　공백상권을 어디까지 믿을까</h2>
+<p>소상공인365의 상권 분석과 오픈업의 추정매출을 이미 확인한 소유주에게도 구매할 이유가 있는지 시험한다. 차별화 가설은 호실의 제약을 확인하고, 그 결과를 계약 조건이 바뀌는 지점과 연결하는 데 있다.</p>
+<table><tr><th>자료</th><th>쓰는 방법과 한계</th></tr>
+<tr><td><a href="https://www.data.go.kr/data/15083033/fileData.do">소진공 상가정보</a></td><td>주소를 좌표로 변환하고 300m·500m·1km 업종 분포 비교. 과거 247개 분류는 최신 코드와 대응표를 검수한 뒤 재사용한다. 관측 0건은 수요의 증거가 아니다.</td></tr>
+<tr><td><a href="https://www.data.go.kr/data/15154916/openapi.do">일반음식점 인허가</a></td><td>영업 상태·인허가일·폐업일의 실제 제공 범위와 누락을 먼저 확인한다. 음식점에서만 과거 영업 지속 기록을 시험한다. 명의 변경이나 이전을 임대차 종료로 단정하지 않는다.</td></tr>
+<tr><td><a href="https://www.reb.or.kr/r-one/portal/gis/rcsGisViewerPage.do">한국부동산원 R-ONE</a></td><td>지역·상가 유형·분기별 임대 동향의 배경 정보. 조사 권역과 개별 점포를 구분하고 권역 평균으로 계약일을 산출하지 않는다.</td></tr>
+<tr><td>소유주 자료</td><td>호실 면적, 층, 출입구, 전면 폭, 주차, 전력, 급배수, 배기, 건축물대장상 용도, 공사 제약, 임대 희망 조건. 필수 시설·허용 용도는 관련 기관과 전문가 확인 전 확정 표시하지 않는다.</td></tr>
+<tr><td>수요와 동선</td><td>거주·직장인 구성, 평일 점심과 저녁, 주말의 보행과 경쟁점 대기 상황을 구별한다. 큰 도로·경사·단지 출입구로 실제 접근이 끊기면 지도 반경을 수정한다. 현장 미확인은 공란으로 남긴다.</td></tr></table>
+<h3>후보를 줄이는 규칙</h3>
+<ol><li>시설 설치 불가가 확인되면 제외한다. 반드시 필요한 정보가 비어 있으면 보류한다.</li><li>주거·업무 구성, 교통 접근, 건물 규모가 비슷한 비교 지역 3곳을 먼저 선택하고 이유를 적는다. 동일 면적의 업종 비중과 점포 수를 함께 비교한다. 도보권을 바꿔 결론이 달라지면 불안정으로 표시한다.</li><li>수요 근거와 반례를 하나씩 붙인다. 경쟁점이 없는 이유가 접근 불편이나 수요 부족인지 검토한다. 비교 근거가 약하면 후보 세 개를 억지로 채우지 않는다.</li><li>월세별 필요 매출과 물리적 수용량을 대조한다. 감당 가능성이 있는 후보만 임대조건 비교로 넘긴다. 임차인 자료가 없으면 필요한 매출만 제시한다.</li></ol>
+<p>비교 서비스 확인　<a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1055566&cbIdx=86">중기부 소상공인365 소개</a> · <a href="https://www.openub.com/">오픈업</a>. 민간 서비스의 추정치를 자동 수집하거나 재판매하지 않는다. 원천별 이용 조건과 최신 기준일은 실제 납품 전에 확인한다.</p></section>
+<section><h2>05　소규모 운영 설계</h2>
+<h3>첫 상품은 한 종류만</h3>
+<p>시험가 <b>호실당 19만 9천원</b>. 자료가 갖춰진 뒤 영업일 3일 안에 조건 3안, 업종 최대 3개, 서면 수정 1회를 제공하는 가설이다. 현장 방문, 계약 협상, 임차인 모집·소개, 감정평가, 매출 보장, 무제한 상담은 범위에서 뺀다. 실제 영업 전 서비스 범위와 광고 문구를 검토한다.</p>
+<table><tr><th>과정</th><th>자동화와 사람의 역할</th><th>목표 직접 시간</th></tr>
+<tr><td>접수</td><td>폼으로 조건·사진·설비표 수령. 누락 목록 자동 생성, 한 번에 보완 요청</td><td>10분</td></tr>
+<tr><td>공급·수요</td><td>기존 엔진 출력 대조, 주소와 분류 오류 수정, 비교 지역 검토</td><td>25분</td></tr>
+<tr><td>분석</td><td>고정 계산식으로 비교표 생성. 담당자가 동선·시설·가정 검토</td><td>25분</td></tr>
+<tr><td>납품</td><td>근거가 있는 문장만 AI로 초안 작성. 숫자와 출처 대조, 수정 포함</td><td>30분</td></tr></table>
+<p>건당 변동비를 2만원으로 가정하면 5건에서 매출 99.5만원, 변동비 차감 후 89.5만원이다. 7건이면 각각 139.3만원과 125.3만원이다. 세금·고정비·본인 인건비 차감 전이다. 건당 영업 2시간이 더 들면 5건에 총 17.5시간이다. 실패한 영업과 자료 보완 시간까지 기록해 다시 계산한다.</p>
+<h3>개발 인계 순서</h3>
+<ol><li><b>입력과 원본 보존</b>　Windows 로컬 Python 3.11과 SQLite로 시작한다. 물건 ID, 기준일, 출처, 업종 코드 버전, 확인 상태를 저장한다. 사진에서 얼굴·연락처를 지우고 계약서·개인 신용정보는 수집하지 않는다. 시범 원자료는 납품 후 30일 내 삭제하는 조건을 사전 합의한다.</li>
+<li><b>기존 엔진 연결</b>　과거 작업물의 실제 실행 상태부터 확인한다. 동일 주소 3회 재현, 잘못된 주소 거부, 중복 점포 제거, 데이터 누락과 0건 구분을 통과하면 CSV로 연결한다. 실패하면 표본 한 지역만 수작업 대조한다.</li>
+<li><b>계산과 설명 분리</b>　입력표 → 업종 후보·보류 사유 → 조건별 월 현금흐름 → 근거 번호가 붙은 보고서. AI는 수치를 생성하지 않는다. 근거 없는 문장과 합계 불일치는 출력 전 차단한다.</li>
+<li><b>검수</b>　같은 입력의 결과 일치, 36개월 전액 미수취, 동률, 음수, 과도한 기간, 시설 미상, 수요 부재를 시험한다. 모든 금액은 별도 수기 계산과 대조한다. 개인정보는 외부 모델로 전송하지 않는다.</li></ol></section>
+<section id="pilot"><h2>06　부산에서 30일 안에 내릴 결정</h2>
+<aside>담당자의 투입 시간은 첫 달 최대 12시간, 추가 현금 지출은 0원을 목표로 한다. 시간을 넘기면 범위를 줄이고 먼저 고객 반응을 확인한다. 결제나 공개 모집은 별도 결정한다.</aside>
+<table><tr><th>기간</th><th>실험</th></tr>
+<tr><td>1~7일 · 3시간</td><td>연산동 등 한 생활권에서 주거지 입구, 역세권 이면, 큰길 모퉁이의 1층 사례를 각 하나씩 선정한다. 허락받은 자료가 없으면 모의 사례로 표시한다. 같은 업종을 세 곳에 넣어 어떤 조건 때문에 판단이 달라지는지 확인한다.</td></tr>
+<tr><td>8~14일 · 3시간</td><td>서면으로 공실 소유주 5명과 상가 중개사 5명의 반응을 목표로 한다. 먼저 직전 공실에서 실제로 바꾼 조건을 묻고, 기존 상권 자료만 본 판단과 조건표까지 본 판단을 각각 기록한다. 연락한 수와 응답한 수를 분리한다.</td></tr>
+<tr><td>15~21일 · 2시간</td><td>실제 조건을 바꿀 권한이 있는 고객에게 1장 예시와 동일한 시험가를 제시한다. 유료 진행 의사, 거절 이유, 자료 제공 가능 여부를 기록한다. 미승인 상태에서는 결제나 납품 약속을 받지 않는다.</td></tr>
+<tr><td>22~30일 · 4시간</td><td>영업 승인 후 주문이 있으면 2건까지 수동 납품한다. 실제 선택한 월세·무상 기간·모집 업종·보류 이유와 총 소요 시간을 기록한다. 주문이 없으면 인터뷰 결과만 정리한다.</td></tr></table>
+<h3>첫 연락 문안</h3>
+<p>“최근 공실에서 월세 인하와 렌트프리 중 어떤 조건을 먼저 조정하셨나요? 같은 점포에서 몇 달까지 기다리면 월세를 유지하는 편이 유리한지 비교표를 만들고 있습니다. 주소를 가린 예시 한 장을 보시고 실제 조건 결정에 빠진 항목을 문자로 알려주실 수 있을까요?”</p>
+<h3>확대 · 수정 · 중단 기준</h3>
+<ul><li><b>확대</b>　서로 다른 결제자 2명 이상, 실제 판단 변경 또는 보류 근거가 된 사례 1건 이상, 건당 직접 작업 2시간 이내면 반복 작업만 자동화한다. 이 수치는 내부 판단 기준이다.</li><li><b>수정</b>　분석보다 임대조건표만 원하면 계산표 단독 상품을 시험한다. 중개사만 반복 사용을 원하면 여러 호실 묶음 견적을 검토한다. 고객 접촉 자체가 부족하면 유통 경로부터 바꾼다.</li><li><b>중단</b>　조건을 바꿀 수 있는 구매자 10명에게 구체적 가격을 제시해도 유료 의사가 없고 실제 결정에도 영향이 없으면 추가 개발을 멈춘다. 결제 미승인과 수요 부재는 구분한다.</li></ul>
+<h3>장기적으로 증명해야 할 것</h3>
+<p>30일에는 지불 의사와 의사결정 변화까지만 본다. 동의한 사례를 90일 후 다시 확인해 입점까지 걸린 일수와 무상 기간을 기록하고, 6·12개월에는 실제 수취 월세와 영업 지속 여부를 별도로 추적한다. 비슷한 시기·층·면적·상권의 미이용 물건과 비교하되 자발적 참여에 따른 편향을 표시한다. 충분한 자료와 검증 설계가 갖춰지기 전에는 생존율 개선을 홍보하지 않는다.</p></section>
+<footer>RentMaru　/　사업 가설과 계산 도구　·　현장 조사 및 고객 검증 전</footer></main>
+<script>
+const $=s=>document.getElementById(s),names=['월세','입점 전 공실','렌트프리','추가 미수취','일회성 비용'];
+$('rows').innerHTML=[[350,300,270],[8,3,1],[3,2,1],[0,0,0],[0,0,0]].map((row,i)=>'<tr><td>'+names[i]+'</td>'+row.map((v,j)=>'<td><input required type=number min=0 max='+(i===0||i===4?1000000:36)+' step=0.1 aria-label="'+('ABC'[j])+' '+names[i]+'" value='+v+'></td>').join('')+'</tr>').join('');
+const fmt=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:2});
+function run(){
+let x=[...document.querySelectorAll('input')].map(i=>i.valueAsNumber),n=[0,1,2].map(j=>36-x[j+3]-x[j+6]-x[j+9]),out=[...$('result').querySelectorAll('td')].slice(1);
+if(!$('f').checkValidity()||n.some(v=>v< -1e-8)){out.forEach(t=>t.textContent='—');$('answer').textContent='빈칸, 음수, 소수 자릿수와 기간 합계(최대 36개월)를 확인하세요.';return}
+let y=n.map((v,j)=>Math.round((v*x[j]-x[j+12])*100)/100);out.forEach((t,i)=>t.textContent=fmt(y[i]));
+let [a,b]=[0,1,2].sort((a,b)=>y[b]-y[a]),d=y[a]-y[b];
+$('answer').textContent=(d?'1위 '+ 'ABC'[a]+'안이 '+ 'ABC'[b]+'안보다 '+fmt(d)+'만원 높습니다. ':'공동 1위 '+[0,1,2].filter(j=>y[j]===y[a]).map(j=>'ABC'[j]).join(' · ')+'입니다. ')+(d>0&&x[a]>0&&d/x[a]<=n[a]?'다른 조건이 같다면 '+ 'ABC'[a]+'안의 입점이 약 '+fmt(d/x[a])+'개월 더 늦어지면 두 안이 같아집니다.':'');
+}
+$('f').oninput=run;$('f').onreset=()=>setTimeout(run,0);$('f').onsubmit=e=>e.preventDefault();run()
+</script></html>
