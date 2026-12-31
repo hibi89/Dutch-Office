@@ -1,0 +1,12 @@
+{
+  "policy_branch": "kmong-productization",
+  "policy_repo": "hibi89/hackathon-command-center-2026",
+  "policy_sha": "6dd2aa116b35868a7b8324db15dcd53987ed6034",
+  "product_implementation": "NOT_STARTED",
+  "product_verification": "UNASSESSED",
+  "project": "RentMaru | 렌트마루 · 독립 상가 임대 전략 및 공백상권 분석 프로젝트",
+  "repository": "hibi89/RentMaru",
+  "request_id": "rentmaru-20270101-01",
+  "schema_version": 1,
+  "visibility": "public"
+}
