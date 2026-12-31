@@ -1,5 +1,7 @@
 # DutchOffice · 더치오피스
 
+[첫 운영 실험 결과 보기](docs/FINDINGS.md) · [재현 방법](docs/METHOD.md) · [Actions 실행](https://github.com/hibi89/Dutch-Office/actions/runs/53011933314)
+
 **모일수록 월세가 내려간다.** 한 층을 여러 독립 사업자가 함께 쓰고, 빈자리가 생겨도 한 달 동안 만실 가격을 유지하는 공동입주 실험이다.
 
 부산에서 컴퓨터 한 대로 일하는 1인 사업자 20곳을 첫 대상으로 가정했다. 건물주와 관리자는 공간을 운영하고 더치오피스는 함께 일할 업체 모집, 구역 배정, 대기자 충원과 월별 정산을 지원한다. 독립 프로젝트이며 실제 입주 모집이나 결제를 시작하지 않았다.
@@ -23,7 +25,7 @@
 
 ## 직접 확인하기
 
-저장소를 내려받아 [demo/index.html](demo/index.html)을 브라우저에서 연다. 서버나 가입 없이 인원과 유예 조건을 바꿀 수 있다. 시뮬레이션은 Python 3.11 이상에서 다음 순서로 실행한다. 마지막 명령은 Node.js 20 이상을 쓴다.
+저장소를 내려받아 [demo/index.html](demo/index.html)을 브라우저에서 연다. 서버나 가입 없이 인원과 유예 조건을 바꿀 수 있다. 전체 테스트에는 Python 3.11 이상과 GNU g++(C++17)가 필요하다. 마지막 명령은 Node.js 20 이상을 쓴다.
 
 ```powershell
 python -m pip install -r requirements.txt

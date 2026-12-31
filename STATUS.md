@@ -1,7 +1,8 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
-전환 기준 SHA 44b51af4379bd059709943e5a4ad421cd00f9796. 원본은 부모 커밋에 보존한다.
+연구 브랜치 research/busan-pilot · 실험 코드 6e3555613ebb141926ec2f03abee4132c1015a7e · 기준 b32639ed00ad880daf754e8dab6fed05fa66b402.
 
-- SWU-01, 02 구현 후보. Python 3.12.16, NumPy 2.3.5, Node 24에서 단위 검사 3개와 모의 DOM 검사 2개 통과. 4만 합성 경로 재실행 결과가 experiments/RESULTS.md와 일치했다.
-- SWU-03~08 미구현. 실제 웹 서비스, 브라우저, 독립 감사, CI, 배포, 실수요 및 유료 검증은 NOT_RUN이다. 공식 검증률은 UNASSESSED다.
-- 현재 모델은 월세만 다룬다. 유예에 따른 실제 행동 변화와 장기 손익은 미확인이다.
+- DO-01~03 / SWU-01~03 구현 후보. 기존 E01 재현, E02~05 가격·공실·충격 및 E06~08의 합성 비교 수행. [관찰과 한계](docs/FINDINGS.md).
+- 로컬 PASS. Python 단위·통합 6개, Node 모의 DOM 2개, C++ 경계·장부 검사, 기존 표 일치, 최종 CSV 2개 전체 재실행 일치. 테스트는 작성자 자체 확인이다.
+- [GitHub Actions 실행 기록](https://github.com/hibi89/Dutch-Office/actions/runs/53011933314) PASS · 기존 표와 두 결과 CSV 일치.
+- SWU-04~08의 서비스 구현과 별도 독립 감사, 실제 영업, 배포는 NOT_RUN이다. 공식 완료율은 UNASSESSED다. 기존 계산기의 30·25·20 요금은 원안 비교용으로 유지한다.
