@@ -1,8 +1,5 @@
 .env*
-*.sqlite*
-*.db
-private/
-raw/
-exports/
-__pycache__/
 .venv/
+__pycache__/
+*.py[cod]
+private/
