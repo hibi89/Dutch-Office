@@ -34,3 +34,9 @@ jobs:
           diff -u experiments/RESULTS.md /tmp/baseline.md
           python experiments/run.py --out /tmp/results
           diff -qr experiments/results /tmp/results
+      - name: Reproduce three-party selection and fresh-seed validation
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror tests/balance_test.cpp -o /tmp/balance_check
+          /tmp/balance_check
+          python experiments/balance/search.py --out /tmp/balance
+          diff -qr experiments/balance/results /tmp/balance
