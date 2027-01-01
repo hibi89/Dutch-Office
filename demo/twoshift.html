@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>더치오피스 · 사무실 전체 주야간 반반 계산기</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,'Malgun Gothic',sans-serif;margin:0;color:#192f44;background:#f2f3f4;word-break:keep-all}
+main{max-width:1020px;margin:auto;padding:20px}section,header{padding:22px;border-radius:15px;background:white;margin:0 0 15px}
+header{background:#122d43;color:#fff}header b{font-size:13px;letter-spacing:.12em;color:#a9ded9}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,39px);letter-spacing:-.04em;line-height:1.27;margin:7px 0 11px}
+h2{font-size:1.17rem;letter-spacing:-.04em}p{margin:8px 0}small,footer,label,.note{font-size:.88rem;color:#485e6b}
+.band{display:grid;grid-template-columns:5fr 1fr 5fr 1fr;gap:3px;margin:18px 0 8px}
+.band div{text-align:center;padding:10px 0;border-radius:6px;font-size:14px;background:#2f4b60}
+.band div:first-child{background:#ffcb6c;color:#412a04}.band div:nth-child(3){background:#bdcdff;color:#152c6e}
+.tiles,.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{padding:14px;background:#eff5f5;border-radius:11px}.tile strong{display:block;font-size:clamp(18px,3vw,29px);letter-spacing:-.035em}
+.tile:last-child{background:#d5f5e6;color:#13523b}
+input,select,button{border:1px solid #adbdc3;border-radius:7px;background:#fff;padding:8px;color:inherit;font:inherit}
+button,summary{cursor:pointer}button:hover{background:#eef4f5}input,select{display:block;width:100%;font-size:1rem;color:#122d43;margin-top:4px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}summary{font-weight:650}
+#void,#error{background:#fff1d4;padding:12px;border-radius:7px}#error:empty{display:none}a{color:#075e65;text-underline-offset:3px}
+footer{padding:0 4px 12px}.bill{padding-top:8px;border-top:1px solid #deeaed}
+@media(max-width:650px){main{padding:10px}section,header{padding:15px}.tiles,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile:last-child{grid-column:1/-1}.band div{font-size:12px;padding:7px 0}body{font-size:15px}}
+@media print{button{display:none}main{padding:0}section{break-inside:avoid}header{background:#fff;color:#143c47}}
+</style></head><body>
+<main>
+<header><b>DUTCH OFFICE　/　부산 연산동</b><h1>사무실 한 곳, 월세는 반반</h1>
+<p>주간 한 업체와 야간 한 업체가 매일 사무실 전체를 단독으로 사용합니다. 주말과 공휴일을 포함합니다.</p>
+<div class="band"><div>주간 08~18시</div><div>인계</div><div>야간 20~06시</div><div>인계</div></div>
+<div>각 10시간 · 교대 여유 각 2시간 · 연 365일</div>
+</header>
+<section aria-live="polite">
+<h2>두 업체가 1년 내내 사용할 때</h2>
+<p id="error" role="alert"></p>
+<div id="numbers">
+<div class="tiles"><div class="tile">각 업체 월세<strong id="half"></strong><small>월세의 50%</small></div><div class="tile">각 업체 월 지출<strong id="recurring"></strong><small>초기 설치비 제외</small></div><div class="tile">각 업체 첫해 현금 절감<strong id="cash"></strong><small>설치비 포함 · 단독 사용과 비교</small></div></div>
+<p class="bill" id="bill"></p><p id="time"></p><p id="other"></p><p id="owner"></p>
+</div></section>
+<section>
+<nav><h2>월세와 비용 바꿔보기</h2><button id="reset" type="button">연산동 예시 복원</button></nav>
+<p class="note">금액은 원 단위입니다. 월세·관리비·보증금은 사무실 전체, 나머지는 한 업체 기준입니다.</p>
+<div class="fields">
+<label>월세<input type="number" id="rent" value="1000000"></label>
+<label>관리비<input type="number" id="common" value="80000"></label>
+<label>보증금<input type="number" id="deposit" value="10000000"></label>
+<label>공유로 늘어난 비용 / 월<input type="number" id="extra" value="50000"></label>
+<label>더치오피스 이용료 / 월<input type="number" id="fee" value="25000"></label>
+<label>초기 설치 분담금 / 1회<input type="number" id="setup" value="300000"></label>
+<label>매일 정리하는 시간 / 분<input type="number" id="minutes" value="5"></label>
+<label>시간당 인건비<input type="number" id="wage" value="20000"></label>
+<label>야간에만 더 드는 비용 / 월<input type="number" id="night" value="0"></label>
+</div><p class="note">대조 기준은 각 업체가 같은 사양의 사무실을 하나씩 임차하는 경우입니다. 원래도 들던 전기료 등은 양쪽에서 제외합니다. 보증금은 반환을 가정하고 비용에 넣지 않습니다.</p>
+</section>
+<section>
+<h2>한 업체가 빠지면 누가 부담할까?</h2>
+<div class="fields">
+<label>2월부터 연속 공백 / 개월<input type="number" id="gap" value="0"></label>
+<label>빈 시간대의 비용 부담<select id="payer"><option value="remaining">남은 업체</option><option value="owner">건물주</option><option value="platform">더치오피스</option></select></label>
+<label>계속 사용하는 업체<select id="side"><option value="day">주간</option><option value="night">야간</option></select></label>
+</div>
+<div id="result" aria-live="polite"><p id="void"></p><p id="service"></p></div>
+<details><summary>계산 가정과 한계</summary>
+<p>공백 중에는 관리 서비스 요금과 교대 때문에 발생하는 추가비가 없습니다. 남은 업체가 다 부담할 때는 전일 사용권이 돌아온다고 가정합니다. 다른 조건은 상대방의 반액을 지정한 주체가 부담하는 비교 실험입니다.</p>
+<p>더치오피스는 두 업체가 사용하는 달마다 2만 원, 비어 있는 달마다 5천 원, 처음 영업·설정에 15만 원, 대체 업체 입주에 5만 원이 든다고 가정합니다. 본사 고정비는 월 60만 원이며 별도 개발비는 제외합니다.</p>
+<p>개월은 2027년 달력을 따릅니다. 1월은 두 업체가 있고 2월부터 공백을 가정합니다. 11개월 공백이면 연내 재입주가 없습니다. 야간 추가비는 공유 시에만 추가로 드는 항목입니다.</p></details>
+</section>
+<footer><a href="https://realty.daangn.com/articles/5183482">연산동 99.89㎡ 공개 호가</a> · 2027.01.01 조사. 기타 비용은 가정입니다. 실제 계약, 권리, 24시간 출입, 냉난방 및 보험은 미확인입니다. 세금과 보증금 자금비용은 제외했습니다. 입력은 저장·전송하지 않습니다.</footer>
+</main>
+<script id="engine">
+function estimate(d){
+ const inputs=['rent','common','deposit','extra','fee','setup','minutes','wage','night','gap'];
+ if(inputs.some(k=>!Number.isSafeInteger(d[k])||d[k]<0||d[k]>1e11)||!d.rent||[d.rent,d.common,d.deposit].some(x=>x%2)||d.minutes>120||d.gap>11||
+   !['owner','remaining','platform'].includes(d.payer)||!['day','night'].includes(d.side))
+  throw Error('금액은 양분 가능한 원 단위로, 시간은 0~120분, 공백은 0~11개월로 입력하세요. 월세는 0보다 커야 합니다.');
+ const solo=d.rent+d.common, recurring=solo/2+d.extra+d.fee, cash=12*(solo-recurring)-d.setup;
+ const monthly=recurring+d.setup/12, labor=d.minutes*d.wage/60;
+ const lostDays=[28,31,30,31,30,31,31,30,31,30,31].slice(0,d.gap).reduce((a,b)=>a+b,0);
+ const missing=solo*d.gap/2, paired=12-d.gap;
+ const spare=cash+d.gap*(recurring-solo/2)-(d.payer==='remaining'?missing:0)-(d.side==='night'?paired*d.night:0);
+ const income=paired*d.fee*2;
+ const cm=income-150000-20000*paired-5000*d.gap-(d.gap>0&&d.gap<11?50000:0)-(d.payer==='platform'?missing:0);
+ return {solo,recurring,cash,monthly,net:cash-labor*365,nightNet:cash-labor*365-12*d.night,
+    missing,spare,spareNet:spare-labor*(365-lostDays),income,cm};
+}
+</script>
+<script>
+const get=k=>document.getElementById(k), set=(k,s)=>get(k).textContent=s;
+const all=[...document.querySelectorAll('input,select')];
+const won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
+function render(){
+ const d=Object.fromEntries(all.map(e=>[e.id,e.tagName==='INPUT'?(e.value===''?NaN:Number(e.value)):e.value]));
+ try{
+  const r=estimate(d);
+  set('error','');get('numbers').hidden=get('result').hidden=false;
+  set('half',won(d.rent/2));set('recurring',d.night?won(r.recurring)+'부터':won(r.recurring));
+  set('cash',d.night?'주간 '+won(r.cash)+' / 야간 '+won(r.cash-12*d.night):won(r.cash));
+  set('bill','단독 월 '+won(r.solo)+' → 분담 시 초기비 포함 월평균 '+won(r.monthly)+(d.night?' (야간 '+won(r.monthly+d.night)+')':'')+'. 보증금은 각 '+won(d.deposit/2)+'입니다.');
+  set('time','정리 시간까지 비용으로 계산한 연간 절감액은 주간 '+won(r.net)+', 야간 '+won(r.nightNet)+'입니다.');
+  set('other','야간 업체가 자기 사무실에 월 '+won(r.solo-r.nightNet/12)+'보다 적게 쓴다면 같은 사용 조건에서 교대할 유인이 없습니다.');
+  set('owner','두 회사가 건물주에게 내는 연간 월세 합계는 '+won(d.rent*12)+'입니다.');
+  set('void','공백 중 비는 월세와 관리비 합계 '+won(r.missing)+' · 남은 업체의 첫해 현금 절감 '+won(r.spare)+' · 시간비용을 뺀 절감 '+won(r.spareNet));
+  set('service','더치오피스 연 매출 '+won(r.income)+' · 본사 고정비 전 연간 기여이익 '+won(r.cm)+(r.cm>0?' · 같은 조건으로 연초에 '+Math.ceil(7200000/r.cm)+'곳이 시작해야 고정비를 충당합니다.':' · 이 조건에서는 고정비를 충당할 수 없습니다.'));
+ }catch(e){set('error',e.message); get('numbers').hidden=get('result').hidden=true}
+}
+all.forEach(e=>e.addEventListener('input',render));
+get('reset').onclick=()=>{for(const e of all){if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.defaultValue}render()};
+render();
+</script></body></html>
