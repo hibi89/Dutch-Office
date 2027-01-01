@@ -1,0 +1,16 @@
+id,as_of,scope,kind,amount_krw,term,vat,deposit_krw,management_krw,m2,walk_min,limit,url
+SS1,2027-01-01,사상,소형 사무실,350000,month,unknown,5000000,100000,29.75,10,업무시설·제목 평수와 본문 평수 불일치·㎡ 채택,https://realty.daangn.com/articles/3238328
+SS2,2027-01-01,사상,소형 사무실,450000,month,unknown,5000000,15000,19.8,3,제2종근린생활시설·용도 확인,https://realty.daangn.com/articles/5035270
+SS3,2027-01-01,사상,비상주,36000,month,excluded,,,,,월납 최저가·상주 좌석 제외,https://coworkcity.com/virtual-office/locations/list/busan/sasang
+SS4,2027-01-01,사상,회의실,15000,hour,unknown,,,,3,감전역·최소 2시간·최대 6명·09~18시,https://www.spacecloud.kr/space/43985
+SS5,2027-01-01,사상,층 임대,3480000,month,unknown,65400000,1090000,,,공급 234.71㎡와 본문 전용 71평 계약 109평 충돌·층 용도 제1종근린생활시설,https://www.smilersa.com/properties/C4083
+SS6,2027-01-01,사상,층 임대,1500000,month,unknown,10000000,,213,9,공장·관리비 미확인,https://realty.daangn.com/articles/5303640
+SM1,2027-01-01,서면,내측 1인실,350000,30days,included,,,,3,기존 자유석 및 창측과 동일 지점·방문 주차 불가,https://www.spacecloud.kr/space/82077
+SM2,2027-01-01,서면,층 임대,5000000,month,unknown,120000000,,280.23,4,업무시설·관리비 미확인,https://realty.daangn.com/articles/4864184
+SM3,2027-01-01,서면,층 임대,3500000,month,unknown,50000000,,350.4,14,제2종근린생활시설·관리비 별도 미표시,https://realty.daangn.com/articles/4560446
+HD1,2027-01-01,해운대 해리단길,오픈 고정석,250000,month,excluded,,,,,최소 3개월·12석·모니터 제공·다른 생활권,https://neversleep.kr/litup-office
+E0,2027-01-01,부산,무료 건물 진단,0,report,free,,,,,상가·빌딩 한 장 진단,https://ygpropertylab.kr/free-diagnosis
+E1,2027-01-01,부산경남,유료 건물 진단,990000,report,excluded,,,,,99만~150만·대형 자산용으로 업무범위 다름,https://ygpropertylab.kr/pricing
+E2,2027-01-01,서울,자동 상권 보고서,11000,report,included,,,,,서울 서비스업 한정·건물 운영 진단과 별개,https://www.donspot.com/pricing
+C1,2027-01-01,온라인,공유오피스 관리,100000,month,unknown,,,,,월 13건 이하 표기·연간 할인 계산 불일치로 월납만 참고,https://macacontract.com/
+C2,2027-01-01,온라인,공유오피스 관리,200000,month,unknown,,,,,월 30건 이하·건수와 좌석 수 구분·C1 동일 서비스,https://macacontract.com/
