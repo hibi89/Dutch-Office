@@ -1,0 +1,6 @@
+site,source,evidence,action,test_price,actual_sales
+SM,asking_scenario,20_seats,free_stop,,0
+SS,asking_scenario,20_seats,free_stop,,0
+X1,synthetic,two_states,test_quote,330000,0
+X2,synthetic,two_states,pending,,0
+X3,synthetic,two_states,free_only,,0

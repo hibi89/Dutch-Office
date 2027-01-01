@@ -107,5 +107,7 @@ def facilities():
 
 def run(out):
     save(out/"countertest.csv", demand())
-    save(out/"information.csv", uncertainty())
+    information = uncertainty()
+    save(out/"information.csv", information)
     save(out/"rooms.csv", facilities())
+    return information

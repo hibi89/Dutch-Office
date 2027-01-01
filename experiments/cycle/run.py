@@ -6,9 +6,7 @@ from pathlib import Path
 from .business import models, sales_grid
 from .core import (CAPACITIES, TRAIN, VERIFY, Market, boundary, sites, save, desk_comparison)
 from .paths import CASES, evaluate, min_rate, simulate, LIGHT
-from . import challenge
-
-
+from . import challenge, extension
 
 
 def run(out):
@@ -55,7 +53,7 @@ def run(out):
     save(out/"models.csv", routes)
     save(out/"sensitivity.csv", search)
     save(out/"sales.csv", sales_grid())
-    challenge.run(out)
+    extension.run(out, challenge.run(out))
 
 
 if __name__ == "__main__":

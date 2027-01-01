@@ -5,6 +5,7 @@ on:
     paths:
       - 'experiments/**'
       - 'tests/**'
+      - 'src/**'
       - 'requirements.txt'
       - 'demo/**'
       - '.github/workflows/simulations.yml'
@@ -25,7 +26,7 @@ jobs:
       - name: Unit and integration checks
         run: |
           python -m unittest discover -s tests
-          node --test tests/demo.test.cjs
+          node --test tests/*.test.cjs
           g++ -std=c++17 -O2 -Wall -Wextra -Werror tests/model_test.cpp -o /tmp/check
           /tmp/check
       - name: Reproduce baseline and portfolio
@@ -44,3 +45,8 @@ jobs:
         run: |
           python -m experiments.busan.pilot --out /tmp/busan
           diff -qr experiments/busan/results /tmp/busan
+      - name: Replay business cycle and synthetic service ledger offline
+        run: |
+          python -m experiments.cycle.run --out /tmp/cycle
+          python -m experiments.cycle.rehearsal --out /tmp/cycle
+          diff -qr experiments/cycle/results /tmp/cycle
