@@ -1,5 +1,7 @@
 # DutchOffice · 더치오피스
 
+**[부산에서 야간에만 사무실을 구하는 업체 조사](docs/cycle/NIGHT_DEMAND.md)** · [공개 자료 집계](experiments/cycle/night_demand/). 공간을 찾는 부산 희망 글 6건 중 야간 전용을 명시한 사례는 0건이다. 부산 전체 수요는 미확인이다. 야간 근무를 별도 사무실 임차 의사로 환산하지 않는다.
+
 **[사무실 전체를 매일 주간 한 업체와 야간 한 업체가 쓰는 50대 50 실험](docs/cycle/TWOSHIFT.md)** · [월세 반반 계산기](demo/twoshift.html) · [퇴점 시 손익](experiments/cycle/twoshift/vacancy.csv). 부산 연산동 월세 100만 원 예시는 월세만 각각 50만 원이다. 관리비도 나누고 초기비·추가비·선택 관리료까지 가정하면 업체당 첫해 현금 절감은 528만 원이다. 실제 임대 조건과 수요는 미확인이다.
 
 **[저녁 회의실을 두 회사가 나눠 쓰면](docs/cycle/EVENING.md)** · [한 방 월 손익 계산기](demo/evening.html) · [조건별 첫해 손익](experiments/cycle/evening/presales.csv). 기존 주간 사용자가 비용을 줄이는 구조다. 부산 서면 대관료를 대조하고 실제 수요와 유료 관리 가치가 확인되기 전 신규 임차와 개발 투자를 보류한다.

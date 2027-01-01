@@ -1,6 +1,12 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
-## 최신 · [사무실 전체 월세 반반](docs/cycle/TWOSHIFT.md)
+## 최신 · [부산 야간 전용 사무실 수요](docs/cycle/NIGHT_DEMAND.md)
+
+research/busan-pilot · 실행 411d7b92464cfc80d9d508429695cc800493c5a9 · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53122052013). Python 77개, Node 35개, C++와 기존 실험 재현 통과. checkout@v4와 setup-python@v5에 Node 실행 환경 변경 경고가 있었다. [집계 3개 CSV 12행](experiments/cycle/night_demand/)을 오프라인으로 재현한다. 수작업으로 읽은 공개 자료의 완전성은 검증 대상 밖이다.
+
+공개 구함 글은 부산 6건 중 야간 전용 명시 0건이다. 선별한 업무 시각 8건이 각각 20~06시, 19~07시, 18~08시에 들어오는 경우는 3건, 5건, 7건이다. 부산 전체 임차 희망 업체 수 UNASSESSED. 고객 접촉·계약·결제·배포 NOT_RUN.
+
+## 이전 · [사무실 전체 월세 반반](docs/cycle/TWOSHIFT.md)
 
 research/busan-pilot · 실행 코드 5c21fbea43d5a3b8aecc42fa743a11637549e74b · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53119895111). Python 73개, Node 35개, C++ 및 기존 실험 재현. [교대 실험](experiments/cycle/twoshift/) 5개 CSV 167행과 [계산기](demo/twoshift.html) 비교. Actions의 기존 checkout@v4와 setup-python@v5에 실행 환경 변경 경고가 있었다.
 
