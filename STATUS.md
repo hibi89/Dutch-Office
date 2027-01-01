@@ -1,6 +1,12 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
-## 최신 · [저녁 회의실 시간 분담](docs/cycle/EVENING.md)
+## 최신 · [사무실 전체 월세 반반](docs/cycle/TWOSHIFT.md)
+
+research/busan-pilot · 실행 코드 5c21fbea43d5a3b8aecc42fa743a11637549e74b · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53119895111). Python 73개, Node 35개, C++ 및 기존 실험 재현. [교대 실험](experiments/cycle/twoshift/) 5개 CSV 167행과 [계산기](demo/twoshift.html) 비교. Actions의 기존 checkout@v4와 setup-python@v5에 실행 환경 변경 경고가 있었다.
+
+동일 사무실을 주간 한 업체와 야간 한 업체가 365일 쓰면 연산동 월세 100만 원 예시의 월세는 각 50만 원이다. 공유 추가비·선택 관리료와 설치비를 가정한 첫해 현금 절감은 각 528만 원, 정리 시간 반영 시 약 467만 원이다. 플랫폼의 부족분 보전은 1개월 공백에도 손실이다. 임대 권한·수요·관리료 검증 UNASSESSED, 실제 접촉·계약·거래·출시 NOT_RUN.
+
+## 이전 · [저녁 회의실 시간 분담](docs/cycle/EVENING.md)
 
 research/busan-pilot · 실행 코드 68e09908fc816908fa79da333638022bd162e48a · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53118715090). Python 68개, Node 32개, C++ 검사 및 실험 재현. [5개 CSV](experiments/cycle/evening/) 1,182행. 두 업체가 월 8번씩 각 22만 원에 쓰는 가설이다. 8인실은 건별 대관을 10% 할인받으면 이용자 편익이 월 400원으로 줄어든다. 실제 두 팀과 주간 업체, 건물주의 수락 및 9만 원 관리료의 가치는 미확인이다. 시장성 UNASSESSED, 현장·접촉·계약·수납·상용 배포 NOT_RUN.
 

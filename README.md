@@ -1,5 +1,7 @@
 # DutchOffice · 더치오피스
 
+**[사무실 전체를 매일 주간 한 업체와 야간 한 업체가 쓰는 50대 50 실험](docs/cycle/TWOSHIFT.md)** · [월세 반반 계산기](demo/twoshift.html) · [퇴점 시 손익](experiments/cycle/twoshift/vacancy.csv). 부산 연산동 월세 100만 원 예시는 월세만 각각 50만 원이다. 관리비도 나누고 초기비·추가비·선택 관리료까지 가정하면 업체당 첫해 현금 절감은 528만 원이다. 실제 임대 조건과 수요는 미확인이다.
+
 **[저녁 회의실을 두 회사가 나눠 쓰면](docs/cycle/EVENING.md)** · [한 방 월 손익 계산기](demo/evening.html) · [조건별 첫해 손익](experiments/cycle/evening/presales.csv). 기존 주간 사용자가 비용을 줄이는 구조다. 부산 서면 대관료를 대조하고 실제 수요와 유료 관리 가치가 확인되기 전 신규 임차와 개발 투자를 보류한다.
 
 **[중단한 수익모델 02 · 다지점 본사 월말 검산](docs/cycle/PROFIT.md)** · [첫해 영업 포함 결과](experiments/cycle/profit/small_pool.csv) · [계약 후 비교](experiments/cycle/profit/anchor_stress.csv). 실제 주문과 절감 근거가 확보되기 전 개발비 투입은 보류한다.
