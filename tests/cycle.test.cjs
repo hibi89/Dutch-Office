@@ -96,3 +96,18 @@ test("fresh case and value gates match independently exported tables",()=>{
     assert.equal(val.bottom,r.floor?+r.floor:null);
   }
 });
+
+test("steady and opening headcounts use separate thresholds at every integer capacity",()=>{
+  const table=read("fee_bounds").filter(x=>x.case==="base");
+  assert.equal(table.length,212);
+  for(const row of table){
+    const v=ctx.buildingCalc({...defaults,...cases[row.site],cap:+row.cap,plan:row.plan,service:row.model});
+    assert.equal(v.launch,+row.launch);
+    assert.equal(v.ok[0]??null,row.steady_min?+row.steady_min:null);
+    assert.equal(v.viable,row.viable_at_or_above_launch?+row.viable_at_or_above_launch:null);
+    assert.equal(v.viableRate,row.pre_rate_bound?+row.pre_rate_bound:null);
+    assert.equal(v.floor,+row.full_gross_required);
+  }
+  const v=ctx.buildingCalc({...defaults,...cases.Y1,cap:32,service:"C_light"});
+  assert.deepEqual([v.ok[0],v.pre,v.viable,v.viableRate],[24,25,26,27]);
+});

@@ -146,7 +146,7 @@ input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{paddin
 <div id="spaceLimit" class="note warn"></div>
 <details><summary>산식과 해석 범위</summary>
 <p class="trace">통임대 순수입 = (월세 + 보증금 월 운용가치) × 가동률 − 공실 중 관리비. 공동입주 순수입 = 청구액 × [(1 − 미납률) × 0.97 − 1/11] − 월 관리비·운영비·구독료 − 신청 및 입주 업체당 각 5천 원 − (공사비 + 가구비) ÷ 24. 공실 중 관리비는 통임대에, 공동입주 중 관리비는 전액 운영사에 귀속합니다. 신고세액과 실제 현금흐름은 별도입니다.</p>
-<p class="trace">전용의 40%를 업무석으로 쓰고 좌석당 1.2평을 둔 가정입니다. 초기 신청량은 2개 구역을 반씩 나누고 취소율 15%, 최대 3회차의 누적 유효 수락으로 목표 인원에 도달할 확률 하한 80%를 역산합니다. 개시 후 충원은 구역 불일치 전 숫자입니다. 실제 사전 모집 비용·공실 손실·미개시는 별도 경로 실험에서 다룹니다.</p></details>
+<p class="trace">전용의 40%를 업무석으로 쓰고 좌석당 1.2평을 둔 가정입니다. 개시 기준은 정원의 80%를 올림합니다. 초기 신청량은 2개 구역을 반씩 나누고 취소율 15%, 최대 3회차의 누적 유효 수락으로 목표 인원에 도달할 확률 하한 80%를 역산합니다. 개시 후 충원은 구역 불일치 전 숫자입니다. 실제 사전 모집 비용·공실 손실·미개시는 별도 경로 실험에서 다룹니다.</p></details>
 </article>
 </div></div></section>
 <section id="product" class="columns" hidden>
@@ -225,7 +225,7 @@ input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{paddin
 <div class="eyebrow">BUSAN &nbsp; / &nbsp; CYCLE 01 &nbsp; · &nbsp; 고정된 실험 결과</div>
 <h2 style="margin-top:10px">세 공간 모두 출점을 보류합니다.</h2>
 <p>월 24만 5천 원과 월 구독 26만 원, 초기 월 신청 24건과 운영 중 4건을 가정했습니다. 기존 구독형의 기본 조건에서 세 주체가 동시에 통과한 경로는 16~32석 다섯 정원 모두 각 1만 경로 중 0건입니다.</p>
-<p class="micro">물만골 32석 간소 구독은 기본 57.50%, 불리한 조건 0%였습니다. 건물 손익 화면의 입력을 바꿔도 이 페이지의 기록은 바뀌지 않습니다. 예측 성공률이 아닙니다.</p></article>
+<p class="micro">한 석씩 다시 살펴보면 물만골 30석 간소 구독의 기본 통과율은 64.21%입니다. 경로별로 구독료를 다르게 받아도 64.74%, 불리한 조건은 0%입니다. 화면 입력과 독립된 가상 실험입니다.</p></article>
 <article class="panel"><h2>무엇이 결론을 바꿀 수 있나</h2>
 <ol class="list"><li><strong>01 &nbsp; 통임대와 비교할 실비</strong>건물별 공실 기간, 공실 관리비, 전기·냉난방, 보증금, 부가세, 실제 공사 견적이 필요합니다. 지역 공실률을 개별 건물의 빈 달로 환산하지 않습니다.</li>
 <li><strong>02 &nbsp; 입주사가 감수할 추가 비용</strong>구포와 비교하면 월 4만 6,100원 차이입니다. 좌석 고정, 출퇴근, 보안, 방문객, 회의실 이용권에 대한 지불 의사를 묶어서 확인합니다.</li>
@@ -235,6 +235,7 @@ input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{paddin
 </div></section>
 <footer class="micro"><p>더치오피스 &nbsp; / &nbsp; 부산 연구 01 &nbsp; · &nbsp; 2027.01.01 &nbsp; · &nbsp; 금액은 원 단위 계산 후 표시 반올림</p>
 <a href="https://github.com/hibi89/Dutch-Office/blob/research/busan-pilot/docs/cycle/DECISION.md" target="_blank" rel="noreferrer">결정문과 한계</a> &nbsp;·&nbsp;
+<a href="https://github.com/hibi89/Dutch-Office/blob/research/busan-pilot/experiments/cycle/results/fee_bounds.csv" target="_blank" rel="noreferrer">정원과 구독료 검산</a> &nbsp;·&nbsp;
 <a href="https://github.com/hibi89/Dutch-Office/tree/research/busan-pilot/experiments/cycle" target="_blank" rel="noreferrer">입력 자료와 재현 코드</a></footer>
 </main>
 <script id="engine">
@@ -289,7 +290,9 @@ function buildingCalc(d){
   const floor=Math.max(0,Math.ceil((target+fixed+cap*5000)/(rate*cap)));
   const vacancy=Math.max(0,d.vacant-full.gap*12/(base+mg*w));
   const cm=fee-support-joining*cap*(d.churn/100+1/24)-onboard/24;
+  const launch=Math.ceil(.8*cap),viable=ok.find(n=>n>=launch)??null;
   return {max,alt,target,setup,fixed,full,rows,ok,grace,floor,vacancy,cm,
+    launch,viable,viableRate:preRate(d,viable),
     pre:preRate(d,ok[0]),monthly:d.qualify?cap*d.churn/d.qualify:null,
     compass:198000+360000*d.interest/1200};
 }
@@ -373,7 +376,8 @@ function ownerPaint(d){
   put("vacancyLine",r.vacancy>12?"만실을 가정해도 기존 통임대 공실 기간만으로는 역전할 수 없습니다.":"만실을 유지하면 기존 통임대가 연 "+r.vacancy.toFixed(2)+"개월 이상 비어야 전환 목표를 충족합니다. 이 수치는 실제 공실 기간이 아닙니다.");
   const diff=d.price-r.compass;
   put("tenant","기본 "+won(d.price)+" · 만실 "+won(full.unit)+". 구포 지정석의 월 부담 "+won(r.compass)+"과 기본 단가 차이는 "+signed(diff)+"입니다. "+(d.price>245000?"기존 예산 상한을 넘습니다.":"위치와 포함 서비스가 달라 수락 여부는 미확인입니다."));
-  put("funnel",(ok?"최소 "+n+"석을 모으려면 사전 월평균 "+(r.pre?r.pre+"건 이상이 필요합니다(80% 하한 기준).":"200건 이하에서 기준을 충족하지 못합니다."):"현재 정원에서는 목표에 맞는 사전 모집 인원이 없습니다.")+" 만실 유지에 필요한 신규 신청은 월평균 "+(r.monthly===null?"수락률 0%라 산출할 수 없습니다.":r.monthly.toFixed(2)+"건 이상입니다. 구역 불일치 전의 이론값입니다."));
+  const launchText=r.viable?"개시 기준 "+r.launch+"석과 월 목표를 모두 채우려면 "+r.viable+"석부터입니다. "+(r.viableRate?"사전 신청은 월평균 "+r.viableRate+"건입니다(확률 하한 80%).":"월 200건 안에서 확률 하한 80%에 이르지 못합니다."):"개시 기준과 월 목표를 함께 충족하는 인원이 없습니다.";
+  put("funnel",launchText+" 만실 유지에 필요한 월 신청 하한은 "+(r.monthly===null?"수락률 0%라 산출할 수 없습니다.":r.monthly.toFixed(2)+"건입니다. 구역 불일치 전의 이론값입니다."));
   put("platform",d.service==="self"?"구독 매출 0원. 관리 업무를 직접 처리하는 조건입니다.":"만실 기준 도입·지원비 차감 후 월 기여 "+won(r.cm)+". "+(r.cm>=50000?"직접 기여 목표 5만 원을 넘거나 충족합니다.":"직접 기여 목표 5만 원 미달입니다.")+" 구독 고객 획득비와 해지, 공통비는 별도입니다.");
   put("spaceLimit","정원 "+d.cap+"석은 좌석당 "+(d.area*.3025*.4/d.cap).toFixed(2)+"평 가정입니다. 실제 도면·피난 동선·방음·회의실·권한을 확인하기 전에는 출점할 수 없습니다.");
 }

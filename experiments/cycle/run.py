@@ -6,7 +6,7 @@ from pathlib import Path
 from .business import models, sales_grid
 from .core import (CAPACITIES, TRAIN, VERIFY, Market, boundary, sites, save, desk_comparison)
 from .paths import CASES, evaluate, min_rate, simulate, LIGHT
-from . import challenge, extension, frontier, replicate, diagnostic, market_fit, field, precision
+from . import challenge, extension, frontier, replicate, diagnostic, market_fit, field, precision, transfer
 
 
 def run(out):
@@ -60,6 +60,7 @@ def run(out):
     field.run(out)
     precision.run(out)
     market_fit.costs(out)
+    transfer.run(out)
 
 
 if __name__ == "__main__":
