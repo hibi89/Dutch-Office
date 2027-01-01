@@ -13,7 +13,7 @@ main{padding-top:18px}section{border:1px solid #dedfd6;border-radius:15px;backgr
 .row{margin:15px 0}.tile{background:#eef6f1;border-radius:10px;padding:15px}.tile strong{display:block;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.045em;color:#0b6053}
 .tile span,label,small,footer{font-size:.87rem;color:#465e62}.tile.bad,.warn{background:#fff1df}.bad strong,.warn{color:#8b3815}
 #verdict{padding:11px;border-radius:8px;margin-bottom:10px;background:#edf3f4}#verdict.warn{background:#fff1df}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pick{margin:14px 0;display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:.9rem}nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 button,select,input{font:inherit;color:inherit;border:1px solid #96a9aa;border-radius:7px;padding:8px;background:white}
 button{cursor:pointer;font-size:.88em}input,select{display:block;width:100%;margin-top:5px;font-size:1rem;color:#182e33}button:hover{background:#e5f7ec}
 .inputs{margin:14px 0}summary{font-weight:700;cursor:pointer}section p{margin-top:9px}a{color:#11605d;text-underline-offset:3px}footer{padding:0 2px}
@@ -38,13 +38,14 @@ button{cursor:pointer;font-size:.88em}input,select{display:block;width:100%;marg
 <section>
 <nav><h2>내 조건으로 계산하기</h2><button id="reset" type="button">예시로 복원</button></nav>
 <p>금액은 원 단위입니다. 저녁 이용료와 대안은 결제 총액, 사업자 손익과 월세는 부가세를 제외한 금액입니다. 모든 초기값은 시험 조건입니다.</p>
+<div class="pick"><b>비교 대관비</b> <button data-rate="24000">6인실</button> <button data-rate="32000">8인실</button> <button data-rate="40000">10인실</button> <button data-rate="28800">8인실 10% 할인 가정</button></div>
 <div class="inputs">
 <label>이용 팀 수<select id="count"><option value="2">2팀 · 월 16회</option><option value="1">1팀 · 월 8회</option><option value="0">공실</option></select></label>
-<label>저녁 한 팀 월 이용료<input type="number" id="price" value="242000"></label>
-<label>대신 빌릴 방의 1회 총액<input type="number" id="other" value="40000"></label>
+<label>저녁 한 팀 월 이용료<input type="number" id="price" value="220000"></label>
+<label>대신 빌릴 방의 1회 총액<input type="number" id="other" value="32000"></label>
 <label>실제 사용 횟수 / 팀<input type="number" id="visits" value="8"></label>
 <label>기존 주간 월세<input type="number" id="rent0" value="1000000"></label>
-<label>팀당 월세 인하액<input type="number" id="credit" value="70000"></label>
+<label>팀당 월세 인하액<input type="number" id="credit" value="50000"></label>
 <label>더치오피스 월 관리료<input type="number" id="fee" value="90000"></label>
 <label>직접 관리비 절감 추정액<input type="number" id="diy" value="90000"></label>
 </div>
@@ -57,7 +58,7 @@ button{cursor:pointer;font-size:.88em}input,select{display:block;width:100%;marg
 <label>기본 유지비 / 방<input type="number" id="idle" value="5000"></label>
 <label>이용 중 추가비 / 방<input type="number" id="active" value="5000"></label>
 </div></details>
-<p><small>8인 팀, 3시간으로 계산한 <a href="https://www.daangn.com/kr/local-profile/하이스퀘어-스터디룸-m3f511xeakx5/">서면 하이스퀘어 공개 단가</a>가 회당 4만 원입니다. 실제 할인이나 무료 대안이 있으면 바꾸세요. 결석해도 월 이용료는 같습니다. 직접 관리비 절감액에는 건물주가 실제 줄일 수 있는 업무만 넣으세요.</small></p>
+<p><small>기본값은 <a href="https://www.goldenedu.co.kr/index">서면 골든에듀 8인실</a>의 3시간 공개 요금입니다. 위 버튼은 대체 대관비만 바꿉니다. 10인실은 실제 10명 수용이 가능한 방에서만 비교하세요. 실제 할인이나 무료 대안이 있으면 바꾸세요. 결석해도 월 이용료는 같습니다. 직접 관리비 절감액에는 건물주가 실제 줄일 수 있는 업무만 넣으세요.</small></p>
 </section>
 <section><h2>첫 거래 전에 확인할 세 가지</h2>
 <p><b>① 야간 수요</b>　서로 다른 요일을 원하는 두 업체가 이전 대관비와 필요한 횟수를 확인하고 같은 조건으로 다시 구매할 의사가 있는지 봅니다.</p>
@@ -109,6 +110,7 @@ function render(){
  }catch(error){show('verdict',error.message);}
 }
 inputs.forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{el('other').value=b.dataset.rate;render()});
 el('reset').onclick=()=>{for(const e of inputs)e.value=e.id==='count'?'2':e.defaultValue;render()};
 render();
 </script></body></html>

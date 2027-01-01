@@ -15,12 +15,16 @@ class Evening(unittest.TestCase):
             self.assertEqual(len(paths), 5)
             for path in paths:
                 self.assertEqual(path.read_text(encoding="utf-8"), (out/path.name).read_text(encoding="utf-8"))
-            self.assertEqual(sum(len(e.rows(p)) for p in paths), 923)
+            self.assertEqual(sum(len(e.rows(p)) for p in paths), 1182)
 
     def test_quotes_limits_and_unknowns(self):
         asks = e.sources()
-        self.assertEqual(e.compare(asks, 8, 3), (40_000, "HS"))
-        self.assertEqual(e.compare(asks, 8, 3, "hs_coupon")[0], 36_000)
+        self.assertEqual(e.compare(asks, 8, 3), (32_000, "GE8"))
+        self.assertEqual(e.compare(asks, 10, 3), (40_000, "GE10"))
+        self.assertEqual(e.compare(asks, 8, 4), (48_000, "HS"))
+        self.assertEqual(e.compare(asks, 8, 3, "regular")[0], 30_000)
+        self.assertEqual(e.compare(asks, 8, 3, "discount")[0], 28_800)
+        self.assertEqual(e.compare(asks, 8, 3, "hs_coupon")[0], 32_000)
         self.assertEqual(e.compare(asks, 5, 4)[0], 30_000)
         self.assertEqual(e.compare(asks, 3, 2), (9_000, "W"))
         self.assertEqual(e.compare({"SUM": asks["SUM"]}, 2, 2), (15_000, "SUM"))
@@ -37,7 +41,7 @@ class Evening(unittest.TestCase):
                 blocks = m["nights"]//4
                 uses = blocks*(o.day_cost+o.owner_cost)+o.idle+o.active*(count > 0)+o.support*count
                 self.assertEqual(m["day"]+m["owner"]+m["service"]+uses, o.net*blocks)
-                self.assertEqual(m["gross"], blocks*121_000)
+                self.assertEqual(m["gross"], blocks*110_000)
         self.assertEqual(e.month(o, 2, 1)["owner"], 30_000)
         self.assertEqual(e.month(o, 2, 0)["service"], -5_000)
         self.assertRaises(ValueError, e.month, o, 2, 3)

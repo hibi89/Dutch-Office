@@ -46,28 +46,32 @@ def sources():
         if r["type"] != "ask":
             raise ValueError("unknown evidence type")
         a, b, start, end, low, high = map(int, (r[k] for k in (
-            "first2_pp", "extra_pp", "opens", "closes", "min_paid", "capacity")))
+            "krw", "extra_krw", "opens", "closes", "min_paid", "capacity")))
         if not (a > 0 and b > 0 and 0 <= start < end <= 24 and 0 < low <= high):
             raise ValueError("bad rate, capacity or hours")
-        asks[r["id"]] = a, b, start, end, low, high
+        if r["unit"] not in ("person", "room"):
+            raise ValueError("unknown billing basis")
+        asks[r["id"]] = a, b, start, end, low, high, r["unit"]
     return asks
 
 
 def compare(asks, people, hours, stress="list", start=19):
     """Only stated weekday hours, at least two hours. No availability inference."""
-    if (stress not in ("list", "hs_coupon", "hs_old", "free") or
-            hours not in (2, 3, 4) or not 1 <= people <= 8 or not 19 <= start <= 23-hours):
+    if (stress not in ("list", "hs_coupon", "hs_old", "regular", "discount", "free") or
+            hours not in (2, 3, 4) or not 1 <= people <= 10 or not 19 <= start <= 23-hours):
         raise ValueError("invalid user or schedule")
     options = []
     if stress == "free":
         return 0, "free_if_eligible"
-    for key, (basic, extra, opening, closing, low, high) in asks.items():
+    if stress == "regular":
+        options.append((10_000*hours, "hypothetical_local_regular"))
+    for key, (basic, extra, opening, closing, low, high, unit) in asks.items():
         if people > high or opening > start or closing < start+hours:
             continue
         if key == "HS" and stress == "hs_old":
             basic = 3_000
-        rate = (basic+(hours-2)*extra)*max(low, people)
-        if key == "HS" and stress == "hs_coupon":
+        rate = (basic+(hours-2)*extra)*(max(low, people) if unit == 'person' else 1)
+        if stress == "discount" or (key == "HS" and stress == "hs_coupon"):
             rate = round(rate*.90)
         options.append((rate, key))
     return min(options, default=(None, None))
@@ -146,7 +150,8 @@ def rollout(o, total, churn, refill, per_month):
                 peak_mean_hours=peak, over_160=int(peak > 160))
 
 
-PILOT = Offer(net=110_000, fee=90_000)
+ORIGINAL = Offer(net=110_000, fee=90_000)
+PILOT = replace(ORIGINAL, net=100_000, credit=25_000)
 
 
 def funnel(o, per_month, prospects, conversion):
@@ -169,26 +174,27 @@ def funnel(o, per_month, prospects, conversion):
 def run(out):
     asks, o = sources(), Offer()
     comparisons, flows, annual, ramps = [], [], [], []
-    for people in range(2, 9):
+    for people in range(2, 11):
         for hours in (2, 3, 4):
-            for stress in ("list", "hs_coupon", "hs_old", "free"):
+            for stress in ("list", "hs_coupon", "hs_old", "regular", "discount", "free"):
                 cost, key = compare(asks, people, hours, stress)
                 for visits in (2, 3, 4):
                     comparisons.append(dict(people=people, hours=hours, stress=stress,
                         visits=visits, benchmark=key, other=cost*visits if key else None,
                         gross=o.gross, net_saving=cost*visits-o.gross-o.guest_cost if key else None,
+                        original_saving=cost*visits-ORIGINAL.gross-ORIGINAL.guest_cost if key else None,
                         pilot_gross=PILOT.gross,
                         pilot_saving=cost*visits-PILOT.gross-PILOT.guest_cost if key else None))
     for total in (1, 2, 4):
         for filled in range(total+1):
-            for offer in (replace(o, net=90_000), o, replace(o, net=110_000), PILOT):
-                flows.append(dict(net_per_block=offer.net, fee_active=offer.fee,
+            for offer in (replace(o, net=90_000), o, replace(o, net=110_000), ORIGINAL, PILOT):
+                flows.append(dict(net_per_block=offer.net, fee_active=offer.fee, credit=offer.credit,
                                   **month(offer, total, filled)))
         for churn, refill in ((0, 0), (.05, .75), (.10, .50), (.20, .25), (1, 0)):
             for name, offer in (("base", o), ("costly", replace(o, owner_cost=25_000)),
                                 ("extra_support", replace(o, active=o.active+30_000)),
                                 ("cheap", replace(o, net=90_000)), ("higher", replace(o, net=110_000)),
-                                ("pilot", PILOT), ("power", replace(PILOT, owner_cost=25_000)),
+                                ("original", ORIGINAL), ("pilot", PILOT), ("power", replace(PILOT, owner_cost=25_000)),
                                 ("support", replace(PILOT, active=PILOT.active+30_000)),
                                 ("high_sales", replace(PILOT, start_service=300_000))):
                 annual.append(dict(case=name, **year(offer, total, churn, refill)))
