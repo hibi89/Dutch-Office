@@ -41,11 +41,11 @@ def wilson(p,n):
     return 100*(center-half),100*(center+half)
 
 
-def evaluate(data, fee, vacant=2, costs=50, support=20, ceiling=24.5):
+def evaluate(data, fee, vacant=2, costs=50, support=20, ceiling=24.5, rent=400, idle_cost=0):
     seats,billed,collected,over,rise,joins,exits,full=data.T
     avg=billed/np.maximum(seats,1)
     tenant=(seats>0)&(avg<=ceiling+1e-8)&(over<=.05*seats)&(rise<=1.000001)
-    alternative=400*(12-vacant)/12
+    alternative=rent*(12-vacant)/12-idle_cost*vacant/12
     owner=collected/24-costs-fee
     platform=fee-support-.5*joins/24
     assert np.allclose(owner+platform,collected/24-costs-support-.5*joins/24)
@@ -58,7 +58,7 @@ def evaluate(data, fee, vacant=2, costs=50, support=20, ceiling=24.5):
                 platform=platform.mean(),occupancy_pct=100*seats.mean()/480,
                 full_pct=100*full.mean()/24,exits_year=exits.mean()/2,
                 over_pct=100*over.sum()/max(1,seats.sum()),rise=rise.mean(),
-                break_even_empty=12*(1-(owner.mean()-10)/400))
+                break_even_empty=12*(1-(owner.mean()-10)/rent)*(rent/(rent+idle_cost)))
 
 
 def fit(exe,runs):
