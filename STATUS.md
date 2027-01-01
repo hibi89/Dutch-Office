@@ -1,6 +1,10 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
-## 최신 · [수익모델 02](docs/cycle/PROFIT.md)
+## 최신 · [저녁 회의실 시간 분담](docs/cycle/EVENING.md)
+
+research/busan-pilot · 실행 코드 68e09908fc816908fa79da333638022bd162e48a · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53118715090). Python 68개, Node 32개, C++ 검사 및 실험 재현. [5개 CSV](experiments/cycle/evening/) 1,182행. 두 업체가 월 8번씩 각 22만 원에 쓰는 가설이다. 8인실은 건별 대관을 10% 할인받으면 이용자 편익이 월 400원으로 줄어든다. 실제 두 팀과 주간 업체, 건물주의 수락 및 9만 원 관리료의 가치는 미확인이다. 시장성 UNASSESSED, 현장·접촉·계약·수납·상용 배포 NOT_RUN.
+
+## 이전 · [수익모델 02](docs/cycle/PROFIT.md)
 
 research/busan-pilot · 실행 코드 7cec2de268510d39cded2123858efeaf821eb1fc · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53116433477). Python 63개, Node 29개, C++ 검사 및 이전·신규 결과 재현. 신규 결과 10개 CSV 435행이다. 연간 본사계약형은 조건부 검증 가설이다. 실제 권한·수요·수납·시간 절감·배포 NOT_RUN. 실제 수익성 UNASSESSED.
 
