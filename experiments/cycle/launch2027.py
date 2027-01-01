@@ -36,17 +36,17 @@ def space():
             yield evaluate(p, site, m, **LIGHT)
 
 
-def pilot(name, r, volume, q, pay, n=N):
+def pilot(name, r, volume, q, pay, n=N, *, seed=SEED+100, end=9, slump=False, setup=0):
     # Reuse each scenario's prefix across the different lengths. Equivalent
     # funnels use common draws. A stopped business is never allowed to restart.
-    rng = [np.random.default_rng(s) for s in np.random.SeedSequence(SEED+100).spawn(4)]
+    rng = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(4)]
     balance = np.zeros(n)
     lowest = np.zeros(n)
     stopped = np.zeros(n, dtype=bool)
     streak = np.zeros(n, dtype=int)
     delivered = np.zeros(n, dtype=int)
-    for t in range(1, 10):
-        leads = rng[0].poisson(volume, n)
+    for t in range(1, end+1):
+        leads = rng[0].poisson(volume//2 if slump and t > end-3 else volume, n)
         valid = rng[1].binomial(leads, q)
         demand = rng[2].binomial(valid, pay)
         remaining = r.limit-r.fixed_hours-r.review_hours*leads
@@ -61,7 +61,15 @@ def pilot(name, r, volume, q, pay, n=N):
         lowest = np.minimum(lowest, balance)
         stopped |= balance <= -1_500_000
         streak = np.where((margin > .01) & ~stopped, streak+1, 0)
-        if t in (2, 3, 6, 9):
+        if setup and t == end:
+            yield dict(months=t, seed=seed, paths=n, pay=pay, extra_hours=r.fixed_hours-15,
+                       traffic=r.traffic, slump=int(slump), setup=setup,
+                       after_setup_mean=balance.mean()-setup,
+                       after_setup_p05=np.percentile(balance, 5)-setup,
+                       stopped_pct=100*stopped.mean(),
+                       recovered_pct=100*(balance > setup).mean(),
+                       ready_pct=100*((streak >= 3) & (balance > setup)).mean())
+        elif not setup and t in (2, 3, 6, 9):
             yield dict(scenario=name, months=t, paths=n, inquiries=volume, eligible=q,
                        pay=pay, hours=r.hours, traffic=r.traffic, review=r.review_hours,
                        refund=r.refund, gross=r.gross, mean_orders=delivered.mean(),
@@ -93,10 +101,21 @@ def proof(n=N):
                        median_net_lower=np.median(net))
 
 
+def runway():
+    for months in (3, 6, 9):
+        for pay in (.5, .8):
+            for hours, traffic in ((0, 0), (12, 0), (12, 3750)):
+                r = replace(LEAN, fixed_hours=15+hours, traffic=traffic)
+                for slump in ([False, True] if pay == .8 and traffic else [False]):
+                    yield from pilot("cost", r, 80, .25, pay, seed=SEED+300+months,
+                                     end=months, slump=slump, setup=3_000_000)
+
+
 def run(out):
     save(out/"space.csv", list(space()))
     save(out/"pilot.csv", [row for scenario in SCENARIOS for row in pilot(*scenario)])
     save(out/"proof.csv", list(proof()))
+    save(out/"runway.csv", list(runway()))
 
 
 if __name__ == "__main__":
