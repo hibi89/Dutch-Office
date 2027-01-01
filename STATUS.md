@@ -15,4 +15,8 @@ SWU-03 후속 연구. 코드 5d6932ecf56847e7e50a054c8917bb3f836807e8. [결과](
 
 ## 사업화 계획 · P2 조사 준비
 
-[사업화 실행 계획](docs/ROADMAP.md)과 [부산 조사표](docs/BUSAN_RESEARCH.md)를 정리했다. P0·P1은 가설 설정과 합성 실험까지 진행했다. 부산 실측, 계약 및 시장 검증은 미실행이다. 이번 변경은 문서에 한정한다.
+[사업화 실행 계획](docs/ROADMAP.md)과 [부산 조사표](docs/BUSAN_RESEARCH.md)를 정리했다. P0·P1은 가설 설정과 합성 실험까지 진행했다. 계획 수립 당시 부산 조사는 미실행이었다.
+
+## P2 · 부산 첫 공개 호가 비교
+
+[부산 01](docs/BUSAN_01.md) · 코드 b3edf5e7158044b1043778e56c755335c79b3dbd · [GitHub Actions](https://github.com/hibi89/Dutch-Office/actions/runs/53105251629) PASS. 기존 1·2차 표와 부산 결과 CSV 3개 재현 일치. 7건 호가와 대체재 3건을 수동 확인하고 공공 카탈로그 3종의 메타데이터를 자동 추출했다. 2건의 가격 조건만 반영한 합성 실험이다. 실계약·실수요·현장 실측·외부 독립 감사는 NOT_RUN, 사업성은 UNASSESSED다.
