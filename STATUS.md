@@ -1,6 +1,10 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
-## 최신 · [2027 연말 검증 설계](docs/cycle/LAUNCH2027.md)
+## 최신 · [1월 2일 압축 판단서](docs/cycle/SPRINT.md)
+
+research/busan-pilot · 실행 코드 d47dc37fe36362a3a10d06cf96b84b2c1d465e7c · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53115098319). Python 56개, Node 29개, C++ 검사와 기존 결과 재현. [같은 주문 기준 비교](experiments/cycle/sprint/paired.csv)와 [비용 대조 예시](demo/sprint.html) 완료. 외부 독립 검수, 연락, 수납, 영업 및 상용 배포 NOT_RUN. 실제 수익성 UNASSESSED.
+
+## [2027 연말 검증 설계](docs/cycle/LAUNCH2027.md)
 
 research/busan-pilot · 코드 1888f558b8ef9174bf54cb23f6e65f99a8d02d3d · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53113985769). Python 53개, Node 8개와 C++ 검사, 기존 실험 및 [연말 검산](tests/test_launch2027.py) 4개 CSV 87행 재현. 유료 시험·현장·거래·배포 NOT_RUN. 실사업성 UNASSESSED. 월별 표기는 연말 목표를 위한 조건부 역산이다.
 

@@ -1,5 +1,7 @@
 # DutchOffice · 더치오피스
 
+**[1월 2일 압축 판단서](docs/cycle/SPRINT.md)** · [모의 영업과 비용 대조표](demo/sprint.html) · [같은 주문에서 확인한 11개 조건](experiments/cycle/sprint/paired.csv). 내릴 수 있는 결정은 무료 검증 범위까지다. 승인과 실적은 미확인이다.
+
 **[2027년 말 검증과 출시 설계](docs/cycle/LAUNCH2027.md)** · [준비비와 채널별 조건](experiments/cycle/plan2027/runway.csv) · [재현 기록](https://github.com/hibi89/Dutch-Office/actions/runs/53113985769). 출시 조건과 가상 실험만 정했다. 현장 검증은 미실행이다.
 
 ## [부산 사업모델 01 · 출점과 유료 판매 보류](docs/cycle/DECISION.md)
