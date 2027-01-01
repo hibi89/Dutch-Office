@@ -18,3 +18,6 @@ GP1,2027-01-01,구포,지정석,180000,month,excluded,360000,,,3,구포역·입�
 DC1,2027-01-01,덕천,5인 공용실 1인,160000,month,excluded,1000000,,,3,덕천역·입주사 상시 출입·GP1 동일 운영사 다른 지점,https://kloud9.kr/
 DC2,2027-01-01,덕천,단독 1인실,330000,month,excluded,1000000,,,3,최저가·DC1 동일 지점,https://kloud9.kr/
 DC3,2027-01-01,덕천,라운지 자유석,80000,month,excluded,0,,,3,DC1 동일 지점·보증금 없음 명시,https://kloud9.kr/
+YE1,2027-01-01,연산동 토곡,자유석,110000,month,included,,,,10,망미역·1개월·상시 출입·지정석과 구분,https://www.spacecloud.kr/space/48197
+YE2,2027-01-01,연산역,기본 1인실,350000,month,unknown,,,,5,비상주에 표시한 세금 조건을 상주에 전용하지 않음,https://worksharp.kr/busan
+YE3,2027-01-01,연산역,소형 사무실,300000,month,unknown,5000000,100000,21.49,2,제2종근린생활시설·평 표기 차이로 ㎡ 채택,https://realty.daangn.com/articles/5238283
