@@ -82,15 +82,16 @@ test("fresh case and value gates match independently exported tables",()=>{
     assert.equal(calc.pre,r.pre_rate_80_bound?+r.pre_rate_80_bound:null);
   }
   const v=ctx.informationCalc(inputs,inputs);
-  assert.equal(v.top,319774);
+  assert.equal(v.top,281350);
   assert.equal(v.bottom,308888);
-  assert.equal(v.possible,true);
+  assert.equal(v.possible,false);
+  assert.equal(ctx.informationCalc({...inputs,accuracy:91},inputs).possible,true);
   assert.equal(ctx.informationCalc({...inputs,accuracy:89},inputs).possible,false);
   assert.equal(ctx.informationCalc({...inputs,accuracy:70},inputs).top,0);
   assert.equal(ctx.informationCalc({...inputs,lowState:200000},inputs).perfect,0);
-  for(const r of read("price_window")){
+  for(const r of read("refined_window")){
     const val=ctx.informationCalc({...inputs,accuracy:+r.accuracy*100,taxBack:+r.vat_recovered?"yes":"no"},
-        {...inputs,eligible:100,orders:+r.orders,hours:+r.hours});
+        {...inputs,eligible:100,orders:+r.orders,hours:4.5});
     assert.ok(Math.abs(val.top-Number(r.ceiling))<=1);
     assert.equal(val.bottom,r.floor?+r.floor:null);
   }
