@@ -12,3 +12,7 @@
 SWU-03 후속 연구. 코드 5d6932ecf56847e7e50a054c8917bb3f836807e8. [결과](docs/BALANCE.md)와 experiments/balance/results/에 선택 전후 자료를 분리 보관했다. Python 9개 및 C++ 신규 검사 로컬 통과. 실제 가격과 고객 반응은 미검증이다.
 
 [GitHub Actions 검증](https://github.com/hibi89/Dutch-Office/actions/runs/53012826378) PASS. 기존 실험과 신규 선정표·탐색표·검증표가 모두 재현됐다.
+
+## 사업화 계획 · P2 조사 준비
+
+[사업화 실행 계획](docs/ROADMAP.md)과 [부산 조사표](docs/BUSAN_RESEARCH.md)를 정리했다. P0·P1은 가설 설정과 합성 실험까지 진행했다. 부산 실측, 계약 및 시장 검증은 미실행이다. 이번 변경은 문서에 한정한다.
