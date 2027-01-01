@@ -14,3 +14,7 @@ E1,2027-01-01,부산경남,유료 건물 진단,990000,report,excluded,,,,,99만
 E2,2027-01-01,서울,자동 상권 보고서,11000,report,included,,,,,서울 서비스업 한정·건물 운영 진단과 별개,https://www.donspot.com/pricing
 C1,2027-01-01,온라인,공유오피스 관리,100000,month,unknown,,,,,월 13건 이하 표기·연간 할인 계산 불일치로 월납만 참고,https://macacontract.com/
 C2,2027-01-01,온라인,공유오피스 관리,200000,month,unknown,,,,,월 30건 이하·건수와 좌석 수 구분·C1 동일 서비스,https://macacontract.com/
+GP1,2027-01-01,구포,지정석,180000,month,excluded,360000,,,3,구포역·입주사 상시 출입·부산 북구 비교용,https://kloud9.kr/
+DC1,2027-01-01,덕천,5인 공용실 1인,160000,month,excluded,1000000,,,3,덕천역·입주사 상시 출입·GP1 동일 운영사 다른 지점,https://kloud9.kr/
+DC2,2027-01-01,덕천,단독 1인실,330000,month,excluded,1000000,,,3,최저가·DC1 동일 지점,https://kloud9.kr/
+DC3,2027-01-01,덕천,라운지 자유석,80000,month,excluded,0,,,3,DC1 동일 지점·보증금 없음 명시,https://kloud9.kr/

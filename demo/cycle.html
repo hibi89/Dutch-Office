@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>더치오피스 · 공간 전환 검토실</title>
+<style>
+:root{--ink:#15352f;--forest:#123f36;--gold:#784318;--paper:#f3f2eb;--line:#d5ddd6;--quiet:#4f6863;--mint:#d4f19b;--rust:#9a3c24;--white:#fff}
+*{box-sizing:border-box}
+html{font:16px/1.65 "Pretendard","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}button,input,select{font:inherit;color:inherit;line-height:1.4}button,summary{cursor:pointer}button{padding:10px 14px;border-radius:9px;border:1px solid #adbbb4;background:white;font-size:.9rem;font-weight:700}
+button:hover{border-color:var(--forest);background:#edf6e4}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ec8527;outline-offset:2px}
+a{color:#105b47;text-underline-offset:3px}
+.wrap{max-width:1220px;padding:0 30px;margin:auto}
+header{border-bottom:1px solid #bbc9bf;background:#faf9f4}
+.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-size:1.24rem;letter-spacing:-.06em;font-weight:900;display:flex;align-items:center;gap:9px}
+.brand span{font-weight:500;font-size:.85rem;letter-spacing:0;color:var(--quiet)}
+.logo{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:skewY(-9deg)}
+.logo i{background:var(--forest);border-radius:2px}.logo i:last-child{background:#8eb44e;border-radius:7px 2px 2px 2px}
+header .wrap{padding-block:15px}.tag,.micro,small{font-size:.81rem;color:var(--quiet);line-height:1.6}
+.tag{font-weight:700;margin-right:8px}.hero{margin:34px 0 26px}
+h1{font-size:clamp(1.75rem,3.2vw,2.45rem);line-height:1.26;letter-spacing:-.065em}
+h2{font-size:1.18rem;line-height:1.5;letter-spacing:-.045em}
+h3{font-size:1rem;margin-bottom:7px}.hero p{margin-top:10px;color:var(--quiet);font-size:.97rem}
+nav{display:flex;border-bottom:1px solid #a9bbb2;gap:24px;margin-bottom:22px}
+nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 3px;font-size:1rem;color:var(--quiet)}
+nav button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+[hidden]{display:none!important}
+.columns{display:grid;grid-template-columns:minmax(305px, .82fr) minmax(0,1.75fr);gap:20px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:23px;min-width:0}
+.panel>p{margin-top:8px}
+.eyebrow{font-size:.73rem;font-weight:800;letter-spacing:.1em;color:var(--quiet);margin-bottom:4px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 13px;min-width:0;margin:15px 0}
+label{display:block;font-size:.85rem;font-weight:650;min-width:0}
+input,select{padding:10px 9px;margin-top:5px;border-radius:8px;border:1px solid #aebdb6;background:#fafbf8;width:100%;font-weight:600;font-size:1rem;min-width:0}
+select{font-size:.93rem}input:focus,select:focus{outline:2px solid #2d8164;outline-offset:1px}
+input:invalid{background:#ffede9;border-color:#ba4a3a}.wide{grid-column:1/-1}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}.actions button{flex:1;white-space:nowrap;padding:9px 10px;font-size:.87rem}
+button.active,button[aria-pressed=true].preset{background:var(--forest);color:#fff;border-color:var(--forest)}
+summary{font-weight:700;font-size:.9rem}details{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.outcome{background:var(--forest);color:#f5f8f2;border-color:transparent;padding:25px 27px}
+.outcome .eyebrow,.outcome .micro{color:#d2e2dc}.outcome .eyebrow{margin:0}.outcome b,.outcome .num{color:var(--mint)}
+.badge{font-size:.8rem;line-height:1.5;border-radius:6px;background:var(--mint);color:#173a2b;font-weight:800;padding:4px 9px}
+.badge.stop{background:#fedec8;color:#752e17}
+.num{font-size:clamp(1.85rem,3.25vw,2.65rem);font-weight:750;letter-spacing:-.055em;line-height:1.38;display:block;margin:9px 0 4px}
+.outcome p{font-size:.95rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid #527069;padding-top:16px;margin-top:21px}
+.stats dt{font-size:.8rem;color:#dce9e4}.stats dd{font-size:1.22rem;font-weight:700;letter-spacing:-.045em}
+.note{padding:13px 15px;background:#eef4e9;color:#264b3b;border-radius:10px;font-size:.87rem;margin-top:15px}
+.note.warn{background:#fff0e4;color:var(--gold)}
+.error{color:#822500;background:#fff0e4;padding:14px 16px;border-radius:10px;border:1px solid #c1715f}
+table{border-collapse:collapse;font-size:.9rem;width:100%;margin-top:13px;text-align:right}
+td,th{padding:10px 5px;border-bottom:1px solid var(--line)}thead th{font-weight:600;font-size:.78rem;color:var(--quiet);background:#f4f6f1}
+td:first-child,th:first-child{text-align:left}
+tfoot{font-weight:800;background:#f0f5ea}.negative{color:var(--rust)}.positive{color:#156246}
+.rail{display:grid;gap:12px;margin:17px 0 12px}.row{display:grid;grid-template-columns:90px 1fr 95px;align-items:center;gap:10px;font-size:.84rem}
+.row strong{text-align:right}.bar{background:#edf0ec;height:18px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#20735e;border-radius:4px}
+.row.alt i{background:#8f9e88}.row.high i{background:#b87245}
+.list{padding:0;list-style:none;margin:11px 0 0}.list li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:.93rem}.list li:last-child{border:none;padding-bottom:0}.list strong{display:block;font-size:.98rem;margin:0 0 3px}
+.rule{border-left:4px solid #80a656;padding-left:13px;margin-top:20px}.rule p{font-size:.91rem;color:#405a51}
+footer{margin-top:22px;padding:20px 0 35px;border-top:1px solid #b5c4bc}footer p{margin-bottom:8px}
+#siteNotes{margin-bottom:4px}.trace{font-size:.81rem;color:#4b625a;margin-top:11px}
+@media(max-width:900px){.wrap{padding:0 18px}.columns{grid-template-columns:1fr}.panel{padding:20px}.controls{grid-template-columns:repeat(3,1fr)}.hero{margin:24px 0 15px}.stack{gap:13px}}
+@media(max-width:590px){.wrap{padding:0 13px}.panel{padding:17px;border-radius:14px}.controls{grid-template-columns:1fr 1fr}.tag,.brand span{display:none}.stats{gap:9px}.stats dd{font-size:1rem}.stats dt{font-size:.74rem}.hero p{font-size:.87rem}nav{gap:14px}nav button{font-size:.9rem}table{font-size:.78rem}.row{grid-template-columns:73px 1fr 81px;gap:6px;font-size:.77rem}.actions button{padding:8px}.columns{gap:13px}th,td{padding:8px 3px}}
+@page{size:A4;margin:11mm}
+@media print{
+html,body{font-size:10pt;background:white}header,.hero,nav,.actions,.noprint,footer,details:not([open]){display:none!important}
+.wrap{padding:0;max-width:none}.columns{grid-template-columns:30% 1fr;gap:10px}.panel{border:1px solid #93a69c;border-radius:7px;padding:10px;break-inside:avoid}
+.stack,.stats,.controls{gap:7px}.outcome,.outcome .num,.outcome .micro,.outcome .eyebrow,.outcome b,.stats dt{color:#173e36;background:white}
+.num{font-size:19pt}.stats dd{font-size:11pt}.stats{padding-top:7px;margin-top:7px}
+.controls{grid-template-columns:1fr 1fr}label{font-size:8pt}input,select{padding:3px;font-size:9pt;background:#fff;border:none;border-bottom:1px solid #ccd1cc;border-radius:0;margin-top:0;appearance:none}
+input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{padding:7px;margin-top:7px}
+.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}.printline{display:block!important;font-weight:700;font-size:11pt;margin:0 0 12px}
+.rail{margin:9px 0;gap:6px}p{orphans:3}.trace{font-size:8pt}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex"><div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>더치오피스 <span>Dutch Office</span></div><div><span class="tag">오프라인 · 입력값 저장 안 함</span><button type="button" id="print">인쇄 / PDF</button></div></div></header>
+<main class="wrap">
+<div class="hero"><h1 id="mainTitle">한 층을 나눠 쓰면 얼마가 남을까?</h1>
+<p id="mainIntro">통임대와 직접 운영을 같은 기준으로 비교합니다. 사상과 서면의 과거 광고를 불러오거나 직접 수정하세요.</p></div>
+<p class="printline" style="display:none" id="printline"></p>
+<nav aria-label="분석 화면">
+<button data-page="building" aria-pressed="true">건물 손익</button>
+<button data-page="product" aria-pressed="false">보고서 사업</button>
+<button data-page="decision" aria-pressed="false">판단 근거</button>
+</nav>
+<noscript>계산하려면 이 파일을 자바스크립트가 허용된 브라우저에서 여세요.</noscript>
+<section id="building" class="columns">
+<div class="panel">
+<div class="eyebrow">01 &nbsp; / &nbsp; SPACE</div>
+<h2>공간 조건</h2>
+<div class="actions"><button class="preset" id="ss" aria-pressed="true">사상</button><button class="preset" id="sm" aria-pressed="false">서면</button><button id="resetSite">초기화</button></div>
+<p class="micro" id="siteNotes">사상 · 광고 주인 확인 2025.02.24</p>
+<div class="controls">
+<label class="">전용 면적 ㎡<input type="number" required min="3" max="3000" step="0.01" value="330.58" id="area" inputmode="decimal"></label>
+<label class="">정원 (석)<input type="number" required min="2" max="100" step="1" value="20" id="cap" inputmode="decimal"></label>
+<label class="">월세 (만 원)<input type="number" required min="0.01" max="100000" step="0.01" value="378" id="rent" inputmode="decimal"></label>
+<label class="">관리비 (만 원)<input type="number" required min="0" max="100000" step="0.01" value="140" id="mgmt" inputmode="decimal"></label>
+<label class="">보증금 (만 원)<input type="number" required min="0" max="1000000" step="0.1" value="8400" id="deposit" inputmode="decimal"></label>
+<label class="">연 공실 (개월)<input type="number" required min="0" max="12" step="0.1" value="2" id="vacant" inputmode="decimal"></label>
+<label class="">공실 관리비 (%)<input type="number" required min="0" max="100" step="1" value="50" id="idle" inputmode="decimal"></label>
+<label class="">1석 총액 (원)<input type="number" required min="10000" max="2000000" step="1" value="245000" id="price" inputmode="decimal"></label>
+<label class="wide">월 이용료<select id="plan"><option value="fixed">고정제</option><option value="discount">만실 2,500원 할인 · 유예 2개월</option></select></label>
+<label class="wide">관리를 맡기는 방식<select id="service"><option value="C">구독 · 월 26만 원</option><option value="C_light">간소 구독 · 월 10만 원</option><option value="self">직접 처리 · 구독 없음</option></select></label>
+</div>
+<div class="actions"><button id="try20">20석</button><button id="try32">32석</button><button id="tryGP">구포 부담 맞춤</button></div>
+<details id="extras"><summary>운영비 · 수요 · 세금 가정</summary>
+<div class="controls">
+<label class="">월 운영비 (만 원)<input type="number" required min="0" max="100000" step="0.01" value="60" id="ops" inputmode="decimal"></label>
+<label class="">공사비 (만 원)<input type="number" required min="0" max="1000000" step="0.01" value="240" id="fit" inputmode="decimal"></label>
+<label class="">1석 가구비 (원)<input type="number" required min="0" max="5000000" step="1" value="279000" id="furniture" inputmode="decimal"></label>
+<label class="">자금 금리 (연 %)<input type="number" required min="0" max="30" step="0.1" value="3" id="interest" inputmode="decimal"></label>
+<label class="">미납률 (%)<input type="number" required min="0" max="50" step="0.1" value="1" id="bad" inputmode="decimal"></label>
+<label class="">월 이탈률 (%)<input type="number" required min="0" max="100" step="0.1" value="5" id="churn" inputmode="decimal"></label>
+<label class="">월 신규 신청 (건)<input type="number" required min="0" max="500" step="0.1" value="4" id="flow" inputmode="decimal"></label>
+<label class="">조건 수락률 (%)<input type="number" required min="0" max="100" step="0.1" value="45" id="qualify" inputmode="decimal"></label>
+<label class="">추가 보상 (만 원)<input type="number" required min="0" max="5000" step="0.01" value="10" id="premium" inputmode="decimal"></label>
+<label class="">통화석 수요 (%)<input type="number" required min="0" max="100" step="1" value="50" id="share" inputmode="decimal"></label>
+<label class="wide">광고 월세·관리비 입력 기준<select id="tax"><option value="net">공급가로 가정</option><option value="gross">부가세 포함가로 가정</option></select></label>
+</div>
+<p class="micro">운영비는 관리비와 중복되는 비용을 뺀 월 고정비입니다. 공사비는 가구 외 추가 비용입니다. 보증금 원금은 월비용에서 제외합니다.</p></details>
+<p class="trace">총액은 부가세 10% 포함. 공동입주 보증금은 없는 것으로 가정합니다. 관리비가 미확인이면 0으로 넣지 마세요.</p>
+</div>
+<div class="stack"><div id="buildingError" class="error" role="alert" hidden></div>
+<div id="buildingResult" class="stack">
+<article class="panel outcome" aria-live="polite">
+<div class="flex"><div class="eyebrow">만실일 때 &nbsp; · &nbsp; 임대인 목표 대비 월 차액</div><span class="badge" id="ownerBadge"></span></div>
+<strong class="num" id="ownerGap"></strong>
+<p id="ownerAction"></p>
+<dl class="stats"><div><dt>만실 필요 단가</dt><dd id="floor"></dd></div><div><dt>최소 입주</dt><dd id="minimum"></dd></div><div><dt>면적상 최대</dt><dd id="areaMax"></dd></div></dl>
+</article>
+<article class="panel">
+<div class="flex"><h2>한 달 손익 비교</h2><span class="micro">단위 만 원 · 정상 영업 가정</span></div>
+<figure id="compare" class="rail"></figure>
+<table><thead><tr><th>전환 후</th><th>월 청구</th><th>임대인 순수입</th><th>목표 차액</th></tr></thead><tbody id="seatsTable"></tbody></table>
+<p class="trace" id="equation"></p>
+<div class="note" id="vacancyLine"></div>
+</article>
+<article class="panel"><h2>세 주체가 함께 받아들일 수 있는가</h2>
+<ul class="list"><li><strong>입주사</strong><span id="tenant"></span></li><li><strong>임대인 · 모집</strong><span id="funnel"></span></li><li><strong>더치오피스</strong><span id="platform"></span></li></ul>
+<div id="spaceLimit" class="note warn"></div>
+<details><summary>산식과 해석 범위</summary>
+<p class="trace">통임대 순수입 = (월세 + 보증금 월 운용가치) × 가동률 − 공실 중 관리비. 공동입주 순수입 = 청구액 × [(1 − 미납률) × 0.97 − 1/11] − 월 관리비·운영비·구독료 − 신청 및 입주 업체당 각 5천 원 − (공사비 + 가구비) ÷ 24. 공실 중 관리비는 통임대에, 공동입주 중 관리비는 전액 운영사에 귀속합니다. 신고세액과 실제 현금흐름은 별도입니다.</p>
+<p class="trace">전용의 40%를 업무석으로 쓰고 좌석당 1.2평을 둔 가정입니다. 초기 신청량은 2개 구역을 반씩 나누고 취소율 15%, 최대 3회차의 누적 유효 수락으로 목표 인원에 도달할 확률 하한 80%를 역산합니다. 개시 후 충원은 구역 불일치 전 숫자입니다. 실제 사전 모집 비용·공실 손실·미개시는 별도 경로 실험에서 다룹니다.</p></details>
+</article>
+</div></div></section>
+<section id="product" class="columns" hidden>
+<div class="panel"><div class="eyebrow">02 &nbsp; / &nbsp; SERVICE</div><h2>보고서 한 건의 조건</h2>
+<div class="actions"><button data-price="220000">22만 원</button><button data-price="330000">33만 원</button><button data-price="440000">44만 원</button></div>
+<div class="controls">
+<label class="">건당 총액 (원)<input type="number" required min="1000" max="3000000" step="1000" value="330000" id="gross" inputmode="decimal"></label>
+<label class="">건당 작업 (시간)<input type="number" required min="0.5" max="30" step="0.1" value="4.5" id="hours" inputmode="decimal"></label>
+<label class="">전체 문의 (건)<input type="number" required min="1" max="300" step="1" value="80" id="inquiries" inputmode="decimal"></label>
+<label class="">적격 비율 (%)<input type="number" required min="0" max="100" step="1" value="25" id="eligible" inputmode="decimal"></label>
+<label class="">결제 (건)<input type="number" required min="0" max="300" step="1" value="16" id="orders" inputmode="decimal"></label>
+<label class="">전액 환불 (건)<input type="number" required min="0" max="300" step="1" value="1" id="refunds" inputmode="decimal"></label>
+<label class="">평균 환불률 (%)<input type="number" required min="0" max="100" step="0.1" value="5" id="refund" inputmode="decimal"></label>
+<label class="">시간 원가 (원)<input type="number" required min="0" max="500000" step="100" value="30000" id="wage" inputmode="decimal"></label>
+<label class="">문의 유입비 (원)<input type="number" required min="0" max="100000" step="100" value="7500" id="traffic" inputmode="decimal"></label>
+<label class="">건당 기타비 (원)<input type="number" required min="0" max="200000" step="100" value="10000" id="artifact" inputmode="decimal"></label>
+<label class="">월 고정비 (원)<input type="number" required min="0" max="3000000" step="1000" value="150000" id="fixed" inputmode="decimal"></label>
+<label class="">월 가용 (시간)<input type="number" required min="1" max="360" step="1" value="160" id="limit" inputmode="decimal"></label>
+</div><button id="resetProduct">기본값 복원</button>
+<p class="trace">무료 선별·부적격·거절도 전체 문의에 포함합니다. 문의당 15분, 공통 업무 월 15시간, 결제 수수료 총액의 3%, 부가세 10%를 가정합니다. 환불 시 제작비와 결제 수수료는 회수하지 않습니다.</p>
+<p class="trace">입력 건수는 가상입니다. 위의 적격 비율은 판정이 갈리고, 확인할 자료와 운영 권한이 있으며, 추가 분석 가치가 충분한 문의의 비율입니다.</p>
+</div>
+<div class="stack"><div id="productError" role="alert" class="error" hidden></div>
+<div id="productResult" class="stack">
+<article class="panel outcome" aria-live="polite">
+<div class="flex"><div class="eyebrow">입력한 주문과 환불에 따른 월 손익</div><span class="badge" id="salesBadge"></span></div>
+<strong class="num" id="salesProfit"></strong><p id="salesAdvice"></p>
+<dl class="stats"><div><dt>평균 손익분기</dt><dd id="need"></dd></div><div><dt>처리 한도</dt><dd id="capacity"></dd></div><div><dt>적격 중 필요</dt><dd id="conditional"></dd></div></dl></article>
+<article class="panel"><h2>월 정산 예시</h2>
+<table><tbody id="cashTable"></tbody></table><div id="cashWarning" class="note"></div></article>
+<article class="panel"><h2>같은 원가에서 가격만 바꾸면</h2>
+<table><thead><tr><th>총액</th><th>문의비 전 기여</th><th>필요 주문</th><th>전체 중</th></tr></thead><tbody id="priceTable"></tbody></table>
+<p class="trace">평균 환불률을 적용한 손익분기점입니다. 실제 주문별 환불과 작업시간에 따라 달라집니다. 가격을 올렸을 때 전환이 유지된다는 증거는 없습니다.</p>
+<div class="note warn">무료 결과만으로 중단할 수 있으면 유료 제안을 하지 않습니다. 사상·서면 20석은 모두 이 경우에 해당합니다. 실제 주문과 매출은 없습니다.</div></article>
+</div></div></section>
+<section id="decision" class="columns" hidden>
+<article class="panel"><div class="eyebrow">03 &nbsp; / &nbsp; CASES</div><h2>검토를 마친 두 사례</h2>
+<p class="micro">2027.01.01 열람 · 과거 호가 · 현재 임대 가능 여부 미확인</p>
+<div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://www.miraedream7.com/land/view.php?seq=10409">사상 · 100평</a></h3><p>보증금 8,400만 원. 월세 378만 원, 관리비 140만 원. 주인 확인 2025.02.24.</p></div>
+<div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://miraedream7.com/land/view.php?seq=13542">서면 · 98.8평</a></h3><p>보증금 5천만 원. 월세 310만 원, 관리비 250만 원. 주인 확인 2026.03.20.</p></div>
+<div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://kloud9.kr/">구포 · 지정석</a></h3><p>월 18만 원에 부가세 별도, 보증금 36만 원. 연 3% 기회비용을 더해 월 19만 8,900원. 다른 생활권의 비교 가격입니다.</p></div>
+<div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://www.spacecloud.kr/space/82072">서면 · 자유석</a></h3><p>30일 15만 원, 부가세 포함. 전용 좌석이 필요 없을 때의 대안입니다.</p></div>
+<p class="note">링크를 누를 때만 외부 페이지가 열립니다. 입력한 조건을 보내지 않습니다.</p>
+</article>
+<div class="stack"><article class="panel outcome">
+<div class="eyebrow">BUSAN &nbsp; / &nbsp; CYCLE 01 &nbsp; · &nbsp; 고정된 실험 결과</div>
+<h2 style="margin-top:10px">두 공간 모두 출점을 보류합니다.</h2>
+<p>월 24만 5천 원과 월 구독 26만 원, 초기 월 신청 24건과 운영 중 4건을 가정했습니다. 16~32석 다섯 정원에서 기본 조건의 세 주체 동시 통과는 각 1만 경로 중 0건입니다.</p>
+<p class="micro">건물 손익 화면의 입력을 바꿔도 이 페이지의 기록은 바뀌지 않습니다. 예측 성공률이 아닙니다.</p></article>
+<article class="panel"><h2>무엇이 결론을 바꿀 수 있나</h2>
+<ol class="list"><li><strong>01 &nbsp; 통임대와 비교할 실비</strong>건물별 공실 기간, 공실 관리비, 전기·냉난방, 보증금, 부가세, 실제 공사 견적이 필요합니다. 지역 공실률을 개별 건물의 빈 달로 환산하지 않습니다.</li>
+<li><strong>02 &nbsp; 입주사가 감수할 추가 비용</strong>구포와 비교하면 월 4만 6,100원 차이입니다. 좌석 고정, 출퇴근, 보안, 방문객, 회의실 이용권에 대한 지불 의사를 묶어서 확인합니다.</li>
+<li><strong>03 &nbsp; 면적과 공용시설</strong>사상 32석에 저비용 구독과 월 40건·8건의 유입을 가정하면 금액 통과는 90.19%였습니다. 그러나 회의실 2개의 정상 시각 처리율은 36.11%입니다. 두 실험은 독립이며 곱하지 않습니다.</li>
+<li><strong>04 &nbsp; 분석에 지불할 이유</strong>무료 검토와 결론이 달라질 때만 유료 분석을 검토합니다. 한 층의 실제 도면과 원가 근거가 없거나 법적 권한과 안전이 미확인이면 보류합니다.</li></ol>
+<p class="note warn">검토용 모형입니다. 거래 알선, 임대료 감정, 수익 보장, 법률·세무 자문, 입주 승인을 제공하지 않습니다.</p></article>
+</div></section>
+<footer class="micro"><p>더치오피스 &nbsp; / &nbsp; 부산 연구 01 &nbsp; · &nbsp; 2027.01.01 &nbsp; · &nbsp; 금액은 원 단위 계산 후 표시 반올림</p>
+<a href="https://github.com/hibi89/Dutch-Office/blob/research/busan-pilot/docs/cycle/DECISION.md" target="_blank" rel="noreferrer">결정문과 한계</a> &nbsp;·&nbsp;
+<a href="https://github.com/hibi89/Dutch-Office/tree/research/busan-pilot/experiments/cycle" target="_blank" rel="noreferrer">입력 자료와 재현 코드</a></footer>
+</main>
+<script id="engine">
+"use strict";
+const siteExamples={
+  SS:{area:330.58,rent:378,mgmt:140,deposit:8400},
+  SM:{area:326.61,rent:310,mgmt:250,deposit:5000}
+};
+const serviceCost={C:[260000,200000,60000,5000],C_light:[100000,35000,30000,1000],self:[0,0,0,0]};
+function probabilities(n,mu){
+  const v=[Math.exp(-mu)];
+  for(let i=1;i<n;i++)v.push(v[i-1]*mu/i);
+  v.push(Math.max(0,1-v.reduce((a,b)=>a+b,0)));
+  return v;
+}
+function preProbability(d,n,rate){
+  if(!rate||!d.qualify)return 0;
+  const mu=rate*d.qualify/100*(1+.85+.85*.85);
+  const calls=Math.floor(d.cap/2), left=probabilities(calls,mu*d.share/100);
+  const right=probabilities(d.cap-calls,mu*(1-d.share/100));
+  let p=0;
+  for(let i=0;i<left.length;i++)for(let j=Math.max(0,n-i);j<right.length;j++)p+=left[i]*right[j];
+  return Math.min(1,p);
+}
+function preRate(d,n){
+  if(!n||preProbability(d,n,200)<.8)return null;
+  let l=1,r=200;
+  while(l<r){const mid=Math.floor((l+r)/2); if(preProbability(d,n,mid)>=.8)r=mid;else l=mid+1;}
+  return l;
+}
+function buildingCalc(d){
+  const max=Math.floor(d.area*.3025*.4/1.2), cap=d.cap;
+  if(!(cap>=2&&cap<=100&&Number.isInteger(cap)&&cap<=max))throw Error('선택한 정원이 면적 가정상 한도 '+max+'석을 초과합니다. 면적 또는 정원을 확인하세요.');
+  const plans=serviceCost[d.service];
+  if(!plans)throw Error("관리 방식을 선택하세요.");
+  const [fee,support,onboard,joining]=plans, tax=d.tax==="gross"?1.1:1;
+  const mg=d.mgmt*10000/tax, rent=d.rent*10000/tax, w=d.idle/100;
+  const base=rent+d.deposit*10000*d.interest/1200;
+  const alt=base*(1-d.vacant/12)-mg*w*d.vacant/12;
+  const target=alt+d.premium*10000, setup=d.fit*10000+cap*d.furniture;
+  const fixed=mg+d.ops*10000+fee+d.flow*5000+setup/24;
+  const rate=(1-d.bad/100)*.97-1/11, cut=d.plan==="discount"?2500:0;
+  function at(n,grace=false){
+    const unit=d.price-((n===cap||grace)?cut:0), billed=n*unit;
+    const net=billed*rate-5000*n-fixed;
+    return {n,unit,billed,net,gap:net-target};
+  }
+  const rows=Array.from({length:cap},(_,i)=>at(i+1)), full=at(cap);
+  const ok=rows.filter(r=>r.gap>=0).map(r=>r.n);
+  const grace=rows.filter(r=>at(r.n,true).gap>=0).map(r=>r.n);
+  const floor=Math.max(0,Math.ceil((target+fixed+cap*5000)/(rate*cap)));
+  const vacancy=Math.max(0,d.vacant-full.gap*12/(base+mg*w));
+  const cm=fee-support-joining*cap*(d.churn/100+1/24)-onboard/24;
+  return {max,alt,target,setup,fixed,full,rows,ok,grace,floor,vacancy,cm,
+    pre:preRate(d,ok[0]),monthly:d.qualify?cap*d.churn/d.qualify:null,
+    compass:198000+360000*d.interest/1200};
+}
+function productCalc(d){
+  const pool=Math.floor(d.inquiries*d.eligible/100), baseHours=15+d.inquiries*.25;
+  const capacity=Math.max(0,Math.floor((d.limit-baseHours)/d.hours+1e-9));
+  const cost=d.fixed+15*d.wage+d.inquiries*(d.traffic+.25*d.wage);
+  const paid=Math.min(capacity,pool);
+  function point(g){
+    const unit=g/1.1*(1-d.refund/100)-.03*g-d.artifact-d.wage*d.hours;
+    const need=unit>0?Math.ceil(cost/unit):null;
+    return {unit,need,possible:baseHours<=d.limit&&need!==null&&need<=paid};
+  }
+  const main=point(d.gross), hours=baseHours+d.orders*d.hours;
+  const income=(d.orders-d.refunds)*d.gross/1.1;
+  const cash=income-d.fixed-d.inquiries*d.traffic-d.orders*(d.gross*.03+d.artifact);
+  const profit=cash-hours*d.wage;
+  return {pool,capacity,cost,paid,point,main,hours,income,cash,profit,
+    feasible:d.orders<=paid&&d.refunds<=d.orders&&hours<=d.limit+1e-9};
+}
+</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), put=(id,value)=>{get(id).textContent=value};
+const round=n=>Math.round(Math.abs(n)).toLocaleString("ko-KR");
+const won=n=>(n<-.5?"−":"")+round(n)+"원";
+const signed=n=>(n>.5?"+":"")+won(n);
+const ten=n=>(n<-.5?"−":"")+(Math.abs(n)/10000).toLocaleString("ko-KR",{maximumFractionDigits:1});
+const percent=n=>n.toLocaleString("ko-KR",{maximumFractionDigits:2})+"%";
+const moneyCell=n=>'<td class="'+(n<0?'negative':'positive')+'">'+ten(n)+'</td>';
+const count=n=>n===null?"불가":n+"건";
+function segment(a){
+  if(!a.length)return '없음';
+  const bins=[];
+  let k=a[0],p=k;
+  for(let n of a.slice(1)){if(n>p+1){bins.push(k===p?''+k:k+'~'+p);k=n;}p=n;}
+  bins.push(k===p?''+k:k+'~'+p);
+  return bins.join(', ')+'석';
+}
+function inputs(part){
+  const d={};
+  for(const el of get(part).querySelectorAll("input,select")){
+    if(!el.checkValidity())throw Error(el.parentElement.firstChild.textContent+' 입력 범위와 단위를 확인하세요. 미확인은 0으로 처리하지 않습니다.');
+    d[el.id]=el.tagName==="SELECT"?el.value:el.valueAsNumber;
+  }
+  return d;
+}
+function bars(rows){
+  const max=Math.max(1,...rows.map(r=>Math.abs(r[1])));
+  return rows.map(([label,v,cls])=>'<div class="row '+cls+'"><span>'+label+'</span><span class="bar" aria-hidden="true"><i style="width:'+Math.abs(v)/max*100+'%"></i></span><strong>'+ten(v)+'만 원</strong></div>').join("");
+}
+let current="building";
+function ownerPaint(d){
+  const key=Object.keys(siteExamples).find(k=>Object.entries(siteExamples[k]).every(([k,v])=>d[k]===v));
+  put('siteNotes',key==="SS"?"사상 · 광고 주인 확인 2025.02.24":key==="SM"?"서면 · 광고 주인 확인 2026.03.20":"사용자 입력 · 실제 계약 조건 별도 확인");
+  get("ss").setAttribute("aria-pressed",String(key==="SS"));get("sm").setAttribute("aria-pressed",String(key==="SM"));
+  const r=buildingCalc(d), ok=r.ok.length>0, n=r.ok[0], full=r.full;
+  put("ownerBadge",ok?"실사 전 추가 확인":"현재 조건 중단");
+  get("ownerBadge").classList.toggle("stop",!ok);
+  put("ownerGap",signed(full.gap));
+  put("ownerAction",ok?"목표를 충족하는 입주 범위는 "+segment(r.ok)+"입니다. 초기 모집 손실과 공용시설은 별도 검증이 필요합니다.":"만실에도 월 목표에 "+won(-full.gap)+"이 모자랍니다. 이 조건이라면 유료 분석에 앞서 전환을 멈춥니다.");
+  put("floor",won(r.floor));put("minimum",ok?n+"석":"없음");put("areaMax",r.max+"석");
+  get("compare").innerHTML=bars([["통임대",r.alt,"alt"],["목표 순수입",r.target,"high"],["공동입주",full.net,""]]);
+  const samples=Array.from(new Set([Math.floor(d.cap*.6),Math.ceil(d.cap*.8),n||d.cap-1,d.cap])).sort((a,b)=>a-b);
+  get("seatsTable").innerHTML=samples.map(i=>r.rows[i-1]).map(v=>'<tr><th>'+v.n+'석</th><td>'+ten(v.billed)+'</td><td>'+ten(v.net)+'</td>'+moneyCell(v.gap)+'</tr>').join("");
+  put("equation","공사·가구 "+won(r.setup)+"을 24개월에 나눠 월 고정 지출 "+won(r.fixed)+"에 포함했습니다. 표는 유예가 끝난 달 기준입니다. "+(d.plan==='discount'?"유예 중 목표 충족은 "+segment(r.grace)+"입니다.":""));
+  put("vacancyLine",r.vacancy>12?"만실을 가정해도 기존 통임대 공실 기간만으로는 역전할 수 없습니다.":"만실을 유지하면 기존 통임대가 연 "+r.vacancy.toFixed(2)+"개월 이상 비어야 전환 목표를 충족합니다. 이 수치는 실제 공실 기간이 아닙니다.");
+  const diff=d.price-r.compass;
+  put("tenant","기본 "+won(d.price)+" · 만실 "+won(full.unit)+". 구포 지정석의 월 부담 "+won(r.compass)+"과 기본 단가 차이는 "+signed(diff)+"입니다. "+(d.price>245000?"기존 예산 상한을 넘습니다.":"위치와 포함 서비스가 달라 수락 여부는 미확인입니다."));
+  put("funnel",(ok?"최소 "+n+"석을 모으려면 사전 월평균 "+(r.pre?r.pre+"건 이상이 필요합니다(80% 하한 기준).":"200건 이하에서 기준을 충족하지 못합니다."):"현재 정원에서는 목표에 맞는 사전 모집 인원이 없습니다.")+" 만실 유지에 필요한 신규 신청은 월평균 "+(r.monthly===null?"수락률 0%라 산출할 수 없습니다.":r.monthly.toFixed(2)+"건 이상입니다. 구역 불일치 전의 이론값입니다."));
+  put("platform",d.service==="self"?"구독 매출 0원. 관리 업무를 직접 처리하는 조건입니다.":"만실 기준 도입·지원비 차감 후 월 기여 "+won(r.cm)+". "+(r.cm>=50000?"직접 기여 목표 5만 원을 넘거나 충족합니다.":"직접 기여 목표 5만 원 미달입니다.")+" 구독 고객 획득비와 해지, 공통비는 별도입니다.");
+  put("spaceLimit","정원 "+d.cap+"석은 좌석당 "+(d.area*.3025*.4/d.cap).toFixed(2)+"평 가정입니다. 실제 도면·피난 동선·방음·회의실·권한을 확인하기 전에는 출점할 수 없습니다.");
+}
+function productPaint(d){
+  const r=productCalc(d),m=r.main;
+  document.querySelectorAll("[data-price]").forEach(b=>b.classList.toggle("active",Number(b.dataset.price)===d.gross));
+  put("salesBadge",!r.feasible?"입력 조정":r.profit<0?"원가 미회수":"가정상 회수");
+  get("salesBadge").classList.toggle("stop",!r.feasible||r.profit<0);
+  put("salesProfit",r.feasible?signed(r.profit):"정산 불가");
+  put("salesAdvice",!r.feasible?"결제는 적격 건수와 처리 한도를, 환불은 결제 건수를 넘을 수 없습니다. 문의 대응 시간도 확인하세요.":m.possible?"전체 "+d.inquiries+"건 중 적격 "+r.pool+"건, 평균 손익분기 전환율은 전체의 "+percent(100*m.need/d.inquiries)+"입니다.":"현재 가격, 적격 비율과 처리 한도에서는 평균 원가 회수가 어렵습니다.");
+  put("need",count(m.need));put("capacity",count(r.capacity));put("conditional",r.pool&&m.need!==null?percent(100*m.need/r.pool):"불가");
+  const rows=[["환불 후 매출 (공급가)",won(r.income)],["대표 노동비 차감 전",won(r.cash)],["업무 시간",r.hours.toFixed(1)+"시간"],["대표 노동비",won(r.hours*d.wage)],["경제적 손익",signed(r.profit)]];
+  get("cashTable").innerHTML=rows.map(([k,v])=>'<tr><th>'+k+'</th><td>'+(r.feasible?v:"—")+'</td></tr>').join("");
+  put("cashWarning","전체 문의 유입·검토비와 공통비 "+won(r.cost)+". 건당 평균 기여 "+won(m.unit)+"에서 이 비용을 회수해야 합니다. "+(!m.possible?"적격 고객이 모두 구매하더라도 시간과 원가 조건을 함께 만족할 수 없습니다.":""));
+  get("priceTable").innerHTML=[220000,330000,440000].map(g=>{const x=r.point(g);return '<tr><th>'+ten(g)+'만 원</th><td>'+won(x.unit)+'</td><td class="'+(x.possible?'positive':'negative')+'">'+count(x.need)+'</td><td>'+(x.need===null?"—":percent(100*x.need/d.inquiries))+'</td></tr>';}).join("");
+}
+function render(){
+  if(current==="decision")return;
+  const err=get(current+"Error"),box=get(current+"Result");
+  try{
+    const d=inputs(current);
+    (current==="building"?ownerPaint:productPaint)(d);
+    err.hidden=true;box.hidden=false;
+  }catch(e){
+    err.textContent=e.message;err.hidden=false;box.hidden=true;
+    if(current==="building")get("extras").open=true;
+  }
+}
+const headings={
+  building:[get("mainTitle").textContent,get("mainIntro").textContent],
+  product:["건물 분석으로 수익을 낼 수 있을까?","모든 문의를 검토하는 시간부터 환불까지 포함합니다. 유료 분석이 필요한 건물만 적격으로 분류하세요."],
+  decision:["어떤 조건에서 다시 볼까?","광고에서 읽은 사실과 합성 모형으로 검토한 조건을 분리해 기록했습니다."]
+};
+function change(page){
+  current=page;
+  for(const k of Object.keys(headings))get(k).hidden=k!==page;
+  document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));
+  put("mainTitle",headings[page][0]);put("mainIntro",headings[page][1]);
+  put("printline","더치오피스   /   "+headings[page][0]+"   ·   2027.01.01   ·   가정 비교용");
+  render();
+}
+function reset(section){
+  get(section).querySelectorAll("input,select").forEach(el=>{if(el.tagName==="SELECT")el.selectedIndex=0;else el.value=el.defaultValue;});
+  render();
+}
+function edit(obj){for(const [k,v] of Object.entries(obj))get(k).value=v;render();}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>change(b.dataset.page));
+document.querySelectorAll("[data-price]").forEach(b=>b.onclick=()=>edit({gross:b.dataset.price}));
+get('ss').onclick=()=>edit(siteExamples.SS);get('sm').onclick=()=>edit(siteExamples.SM);
+get('resetSite').onclick=()=>reset('building');
+get('resetProduct').onclick=()=>reset('product');
+get('try20').onclick=()=>edit({cap:20});
+get('try32').onclick=()=>edit({cap:32});
+get('tryGP').onclick=()=>{const n=get("interest").valueAsNumber;if(Number.isFinite(n))edit({price:198000+Math.round(360000*n/1200)});};
+document.addEventListener("input",render);
+document.addEventListener("change",render);
+get("print").onclick=()=>window.print();
+let previouslyOpen=false;
+window.addEventListener("beforeprint",()=>{previouslyOpen=get("extras").open;get("extras").open=true;});
+window.addEventListener("afterprint",()=>{get("extras").open=previouslyOpen;});
+change("building");
+</script>
+</body>
+</html>
