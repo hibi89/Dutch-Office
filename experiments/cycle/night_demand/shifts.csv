@@ -1,0 +1,9 @@
+id,posting,min_gap_minutes,fits_20_06,fits_19_07,fits_18_08
+s1,listed,120,1,1,1
+s2,archived,120,1,1,1
+s3,archived,120,1,1,1
+s4,listed,-60,0,0,0
+s5,archived,60,0,1,1
+s6,undated,0,0,0,1
+s7,undated,0,0,0,1
+s8,archived,60,0,1,1
