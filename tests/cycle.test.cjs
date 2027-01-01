@@ -13,7 +13,7 @@ const read=name=>{
   return rows.map(line=>Object.fromEntries(header.map((h,i)=>[h,line[i]])));
 };
 const close=(a,b)=>assert.ok(Math.abs(a-Number(b))<.00001,String(a)+" vs "+String(b));
-const inputs=Object.fromEntries([...html.matchAll(/<input [^>]*value="([\d.]+)" id="(\w+)"/g)]
+const inputs=Object.fromEntries([...html.matchAll(/<input [^>]*value="(-?[\d.]+)" id="(\w+)"/g)]
                                  .map(m=>[m[2],Number(m[1])]));
 const defaults={...inputs,plan:"fixed",service:"C",tax:"net"};
 test("static owner, room bounds, tariffs and two-zone Poisson rates match Python",()=>{
@@ -72,4 +72,26 @@ test("unique element ids and no remote scripts, persistence or form submission",
   assert.doesNotMatch(html,/fetch\(|XMLHttpRequest|<form\b|<script\s+src|localStorage|sendBeacon/);
   assert.match(html,/default-src 'none'/);
   for(const m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(m[1]);
+});
+
+test("fresh case and value gates match independently exported tables",()=>{
+  const d={...defaults,...cases.Y1};
+  for(const r of read("replication_edges").filter(r=>r.site==="Y1")){
+    const calc=ctx.buildingCalc({...d,cap:+r.cap,service:r.model});
+    close(calc.full.gap,r.full_margin);
+    assert.equal(calc.pre,r.pre_rate_80_bound?+r.pre_rate_80_bound:null);
+  }
+  const v=ctx.informationCalc(inputs,inputs);
+  assert.equal(v.top,319774);
+  assert.equal(v.bottom,308888);
+  assert.equal(v.possible,true);
+  assert.equal(ctx.informationCalc({...inputs,accuracy:89},inputs).possible,false);
+  assert.equal(ctx.informationCalc({...inputs,accuracy:70},inputs).top,0);
+  assert.equal(ctx.informationCalc({...inputs,lowState:200000},inputs).perfect,0);
+  for(const r of read("price_window")){
+    const val=ctx.informationCalc({...inputs,accuracy:+r.accuracy*100,taxBack:+r.vat_recovered?"yes":"no"},
+        {...inputs,eligible:100,orders:+r.orders,hours:+r.hours});
+    assert.ok(Math.abs(val.top-Number(r.ceiling))<=1);
+    assert.equal(val.bottom,r.floor?+r.floor:null);
+  }
 });

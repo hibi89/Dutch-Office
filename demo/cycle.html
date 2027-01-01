@@ -62,11 +62,11 @@ tfoot{font-weight:800;background:#f0f5ea}.negative{color:var(--rust)}.positive{c
 .rule{border-left:4px solid #80a656;padding-left:13px;margin-top:20px}.rule p{font-size:.91rem;color:#405a51}
 footer{margin-top:22px;padding:20px 0 35px;border-top:1px solid #b5c4bc}footer p{margin-bottom:8px}
 #siteNotes{margin-bottom:4px}.trace{font-size:.81rem;color:#4b625a;margin-top:11px}
-@media(max-width:900px){.wrap{padding:0 18px}.columns{grid-template-columns:1fr}.panel{padding:20px}.controls{grid-template-columns:repeat(3,1fr)}.hero{margin:24px 0 15px}.stack{gap:13px}}
-@media(max-width:590px){.wrap{padding:0 13px}.panel{padding:17px;border-radius:14px}.controls{grid-template-columns:1fr 1fr}.tag,.brand span{display:none}.stats{gap:9px}.stats dd{font-size:1rem}.stats dt{font-size:.74rem}.hero p{font-size:.87rem}nav{gap:14px}nav button{font-size:.9rem}table{font-size:.78rem}.row{grid-template-columns:73px 1fr 81px;gap:6px;font-size:.77rem}.actions button{padding:8px}.columns{gap:13px}th,td{padding:8px 3px}}
+.jump{display:none}@media(max-width:900px){.jump{display:block;font-weight:700;margin-bottom:12px;font-size:.92rem}.wrap{padding:0 18px}.columns{grid-template-columns:1fr}.panel{padding:20px}.controls{grid-template-columns:repeat(3,1fr)}.hero{margin:24px 0 15px}.stack{gap:13px}}
+@media(max-width:590px){.wrap{padding:0 13px}.panel{padding:17px;border-radius:14px}.controls{grid-template-columns:1fr 1fr}.tag,.brand span{display:none}.stats{gap:9px}.stats dd{font-size:1rem}.stats dt{font-size:.74rem}.hero p{font-size:.87rem}nav{gap:6px;justify-content:space-between}nav button{font-size:.83rem;padding:10px 1px}table{font-size:.78rem}.row{grid-template-columns:73px 1fr 81px;gap:6px;font-size:.77rem}.actions button{padding:8px}.columns{gap:13px}th,td{padding:8px 3px}}
 @page{size:A4;margin:11mm}
 @media print{
-html,body{font-size:10pt;background:white}header,.hero,nav,.actions,.noprint,footer,details:not([open]){display:none!important}
+html,body{font-size:10pt;background:white}header,.hero,nav,.actions,.noprint,footer,.jump,details:not([open]){display:none!important}
 .wrap{padding:0;max-width:none}.columns{grid-template-columns:30% 1fr;gap:10px}.panel{border:1px solid #93a69c;border-radius:7px;padding:10px;break-inside:avoid}
 .stack,.stats,.controls{gap:7px}.outcome,.outcome .num,.outcome .micro,.outcome .eyebrow,.outcome b,.stats dt{color:#173e36;background:white}
 .num{font-size:19pt}.stats dd{font-size:11pt}.stats{padding-top:7px;margin-top:7px}
@@ -85,14 +85,16 @@ input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{paddin
 <nav aria-label="분석 화면">
 <button data-page="building" aria-pressed="true">건물 손익</button>
 <button data-page="product" aria-pressed="false">보고서 사업</button>
+<button data-page="information" aria-pressed="false">정보 가치</button>
 <button data-page="decision" aria-pressed="false">판단 근거</button>
 </nav>
+<a class="jump" id="jump" href="#buildingResult">계산 결과 바로 보기 ↓</a>
 <noscript>계산하려면 이 파일을 자바스크립트가 허용된 브라우저에서 여세요.</noscript>
 <section id="building" class="columns">
 <div class="panel">
 <div class="eyebrow">01 &nbsp; / &nbsp; SPACE</div>
 <h2>공간 조건</h2>
-<div class="actions"><button class="preset" id="ss" aria-pressed="true">사상</button><button class="preset" id="sm" aria-pressed="false">서면</button><button id="resetSite">초기화</button></div>
+<div class="actions"><button class="preset" id="ss" aria-pressed="true">사상</button><button class="preset" id="sm" aria-pressed="false">서면</button><button class="preset" id="y1" aria-pressed="false">물만골</button><button id="resetSite">초기화</button></div>
 <p class="micro" id="siteNotes">사상 · 광고 주인 확인 2025.02.24</p>
 <div class="controls">
 <label class="">전용 면적 ㎡<input type="number" required min="3" max="3000" step="0.01" value="330.58" id="area" inputmode="decimal"></label>
@@ -180,20 +182,50 @@ input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{paddin
 <p class="trace">평균 환불률을 적용한 손익분기점입니다. 실제 주문별 환불과 작업시간에 따라 달라집니다. 가격을 올렸을 때 전환이 유지된다는 증거는 없습니다.</p>
 <div class="note warn">무료 결과만으로 중단할 수 있으면 유료 제안을 하지 않습니다. 사상·서면 20석은 모두 이 경우에 해당합니다. 실제 주문과 매출은 없습니다.</div></article>
 </div></div></section>
+<section id="information" class="columns" hidden>
+<div class="panel"><div class="eyebrow">03 &nbsp; / &nbsp; VALUE</div><h2>추가 확인의 가치</h2>
+<p class="micro">물만골 28석 · 직접 관리 · 공사비가 1,200만 원 또는 240만 원인 두 가상 상태. 금액은 통임대와 월 추가 보상 목표를 뺀 24개월 누계입니다.</p>
+<div class="controls">
+<label class="">불리할 때 (원)<input type="number" required min="-1000000000" max="1000000000" step="1" value="-6132932" id="lowState" inputmode="decimal"></label>
+<label class="">유리할 때 (원)<input type="number" required min="-1000000000" max="1000000000" step="1" value="1614268" id="highState" inputmode="decimal"></label>
+<label class="">유리한 비중 (%)<input type="number" required min="0" max="100" step="0.1" value="50" id="weight" inputmode="decimal"></label>
+<label class="">추가 확인비 (원)<input type="number" required min="0" max="100000000" step="1" value="100000" id="expense" inputmode="decimal"></label>
+<label class="">무료 정확도 (%)<input type="number" required min="50" max="100" step="0.1" value="70" id="baseline" inputmode="decimal"></label>
+<label class="">유료 정확도 (%)<input type="number" required min="50" max="100" step="0.1" value="90" id="accuracy" inputmode="decimal"></label>
+<label class="wide">분석료의 부가세 처리<select id="taxBack"><option value="no">환급·공제 없음</option><option value="yes">전액 공제 가정</option></select></label>
+</div><div class="actions"><button id="near">정확도 89%</button><button id="equal">무료와 동일</button><button id="resetValue">복원</button></div>
+<p class="trace">정확도는 두 상태를 맞히는 비율이 같다고 놓은 가정입니다. 두 진단 중 하나만 사용합니다. 가격·문의·작업시간·주문 수는 ‘보고서 사업’의 현재 입력을 불러옵니다.</p>
+<button class="noprint" id="goSales">판매 조건 수정</button></div>
+<div class="stack"><div id="informationError" role="alert" class="error" hidden></div>
+<div id="informationResult" class="stack">
+<article class="panel outcome" aria-live="polite"><div class="flex"><div class="eyebrow">원가 하한부터 편익 상한까지</div><span id="bothBadge" class="badge"></span></div>
+<strong class="num" id="window" style="font-size:clamp(1.25rem,2.65vw,2.1rem)"></strong>
+<p id="whyWindow"></p>
+<dl class="stats"><div><dt>제공 원가 하한</dt><dd id="seller"></dd></div><div><dt>고객 편익 상한</dt><dd id="buyer"></dd></div><div><dt>제시 총액</dt><dd id="proposed"></dd></div></dl></article>
+<article class="panel"><h2>무료 판단에서 얼마나 나아지는가</h2>
+<table><tbody id="infoBreakdown"></tbody></table>
+<p class="trace" id="infoAssumptions"></p>
+<div class="note warn">상한은 수익 목표를 기준으로 한 모형상 정보 가치입니다. 실제 지불 의향을 측정하지 않았습니다. 같은 사실을 무료 견적으로 확인할 수 있다면 비용을 청구할 이유가 없습니다.</div></article>
+<article class="panel"><h2>결정을 뒤집는 질문</h2>
+<ul class="list"><li><strong>두 경우 모두 같은 선택을 하나요?</strong>두 상태가 모두 이익이거나 모두 손실이면 완벽하게 판별해도 선택은 같습니다. 이때 정보 가치는 0원입니다.</li>
+<li><strong>실제로 검증할 수 있나요?</strong>기존 계약, 도면과 공사비를 확인할 권한·근거가 없거나 안전 검토가 끝나지 않았다면 결론은 보류입니다.</li>
+<li><strong>대표의 노동비도 회수하나요?</strong>하한에는 판매되지 않은 문의의 검토비까지 포함합니다. 주문이 줄거나 작업이 길어지면 높아집니다.</li></ul></article>
+</div></div></section>
 <section id="decision" class="columns" hidden>
-<article class="panel"><div class="eyebrow">03 &nbsp; / &nbsp; CASES</div><h2>검토를 마친 두 사례</h2>
+<article class="panel"><div class="eyebrow">04 &nbsp; / &nbsp; CASES</div><h2>공간 세 곳과 대체재</h2>
 <p class="micro">2027.01.01 열람 · 과거 호가 · 현재 임대 가능 여부 미확인</p>
 <div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://www.miraedream7.com/land/view.php?seq=10409">사상 · 100평</a></h3><p>보증금 8,400만 원. 월세 378만 원, 관리비 140만 원. 주인 확인 2025.02.24.</p></div>
 <div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://miraedream7.com/land/view.php?seq=13542">서면 · 98.8평</a></h3><p>보증금 5천만 원. 월세 310만 원, 관리비 250만 원. 주인 확인 2026.03.20.</p></div>
+<div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://www.miraedream7.com/land/view.php?seq=10939">물만골 · 101평</a></h3><p>보증금 5천만 원. 월세 300만 원, 관리비 97만 원. 주인 확인 2025.03.24.</p></div>
 <div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://kloud9.kr/">구포 · 지정석</a></h3><p>월 18만 원에 부가세 별도, 보증금 36만 원. 연 3% 기회비용을 더해 월 19만 8,900원. 다른 생활권의 비교 가격입니다.</p></div>
 <div class="rule"><h3><a target="_blank" rel="noreferrer" href="https://www.spacecloud.kr/space/82072">서면 · 자유석</a></h3><p>30일 15만 원, 부가세 포함. 전용 좌석이 필요 없을 때의 대안입니다.</p></div>
 <p class="note">링크를 누를 때만 외부 페이지가 열립니다. 입력한 조건을 보내지 않습니다.</p>
 </article>
 <div class="stack"><article class="panel outcome">
 <div class="eyebrow">BUSAN &nbsp; / &nbsp; CYCLE 01 &nbsp; · &nbsp; 고정된 실험 결과</div>
-<h2 style="margin-top:10px">두 공간 모두 출점을 보류합니다.</h2>
-<p>월 24만 5천 원과 월 구독 26만 원, 초기 월 신청 24건과 운영 중 4건을 가정했습니다. 16~32석 다섯 정원에서 기본 조건의 세 주체 동시 통과는 각 1만 경로 중 0건입니다.</p>
-<p class="micro">건물 손익 화면의 입력을 바꿔도 이 페이지의 기록은 바뀌지 않습니다. 예측 성공률이 아닙니다.</p></article>
+<h2 style="margin-top:10px">세 공간 모두 출점을 보류합니다.</h2>
+<p>월 24만 5천 원과 월 구독 26만 원, 초기 월 신청 24건과 운영 중 4건을 가정했습니다. 기존 구독형은 16~32석 다섯 정원에서 기본 조건의 세 주체 동시 통과는 각 1만 경로 중 0건입니다.</p>
+<p class="micro">물만골 32석 간소 구독은 기본 57.50%, 불리한 조건 0%였습니다. 건물 손익 화면의 입력을 바꿔도 이 페이지의 기록은 바뀌지 않습니다. 예측 성공률이 아닙니다.</p></article>
 <article class="panel"><h2>무엇이 결론을 바꿀 수 있나</h2>
 <ol class="list"><li><strong>01 &nbsp; 통임대와 비교할 실비</strong>건물별 공실 기간, 공실 관리비, 전기·냉난방, 보증금, 부가세, 실제 공사 견적이 필요합니다. 지역 공실률을 개별 건물의 빈 달로 환산하지 않습니다.</li>
 <li><strong>02 &nbsp; 입주사가 감수할 추가 비용</strong>구포와 비교하면 월 4만 6,100원 차이입니다. 좌석 고정, 출퇴근, 보안, 방문객, 회의실 이용권에 대한 지불 의사를 묶어서 확인합니다.</li>
@@ -209,7 +241,8 @@ input::-webkit-inner-spin-button{display:none}td,th{padding:4px 3px}.note{paddin
 "use strict";
 const siteExamples={
   SS:{area:330.58,rent:378,mgmt:140,deposit:8400},
-  SM:{area:326.61,rent:310,mgmt:250,deposit:5000}
+  SM:{area:326.61,rent:310,mgmt:250,deposit:5000},
+  Y1:{area:333.89,rent:300,mgmt:97,deposit:5000}
 };
 const serviceCost={C:[260000,200000,60000,5000],C_light:[100000,35000,30000,1000],self:[0,0,0,0]};
 function probabilities(n,mu){
@@ -277,6 +310,20 @@ function productCalc(d){
   return {pool,capacity,cost,paid,point,main,hours,income,cash,profit,
     feasible:d.orders<=paid&&d.refunds<=d.orders&&hours<=d.limit+1e-9};
 }
+function informationCalc(d,r){
+  if(d.lowState>d.highState)throw Error('불리한 경우가 유리한 경우보다 높습니다. 부호와 입력을 확인하세요.');
+  const p=d.weight/100, a=(1-p)*d.lowState,b=p*d.highState;
+  function value(k){
+    const v=k/100;
+    return Math.max(0,Math.max(0,a*v+b*(1-v))+Math.max(0,a*(1-v)+b*v)-Math.max(0,a+b));
+  }
+  const perfect=value(100),free=value(d.baseline),paid=value(d.accuracy);
+  const extra=paid-free-d.expense;
+  const top=Math.max(0,Math.floor(extra*(d.taxBack==="yes"?1.1:1)));
+  const model=productCalc(r),rate=(1-r.refund/100)/1.1-.03;
+  const bottom=!model.feasible||!r.orders||rate<=0?null:Math.ceil((model.cost/r.orders+r.hours*r.wage+r.artifact)/rate);
+  return {perfect,free,paid,extra,top,bottom,possible:bottom!==null&&bottom<=top,net:extra-r.gross/(d.taxBack==="yes"?1.1:1)};
+}
 </script>
 <script>
 "use strict";
@@ -311,8 +358,8 @@ function bars(rows){
 let current="building";
 function ownerPaint(d){
   const key=Object.keys(siteExamples).find(k=>Object.entries(siteExamples[k]).every(([k,v])=>d[k]===v));
-  put('siteNotes',key==="SS"?"사상 · 광고 주인 확인 2025.02.24":key==="SM"?"서면 · 광고 주인 확인 2026.03.20":"사용자 입력 · 실제 계약 조건 별도 확인");
-  get("ss").setAttribute("aria-pressed",String(key==="SS"));get("sm").setAttribute("aria-pressed",String(key==="SM"));
+  put('siteNotes',key==="SS"?"사상 · 광고 주인 확인 2025.02.24":key==="SM"?"서면 · 광고 주인 확인 2026.03.20":key==="Y1"?"물만골 · 광고 주인 확인 2025.03.24":"사용자 입력 · 실제 계약 조건 별도 확인");
+  get("y1").setAttribute("aria-pressed",String(key==="Y1"));get("ss").setAttribute("aria-pressed",String(key==="SS"));get("sm").setAttribute("aria-pressed",String(key==="SM"));
   const r=buildingCalc(d), ok=r.ok.length>0, n=r.ok[0], full=r.full;
   put("ownerBadge",ok?"실사 전 추가 확인":"현재 조건 중단");
   get("ownerBadge").classList.toggle("stop",!ok);
@@ -343,12 +390,24 @@ function productPaint(d){
   put("cashWarning","전체 문의 유입·검토비와 공통비 "+won(r.cost)+". 건당 평균 기여 "+won(m.unit)+"에서 이 비용을 회수해야 합니다. "+(!m.possible?"적격 고객이 모두 구매하더라도 시간과 원가 조건을 함께 만족할 수 없습니다.":""));
   get("priceTable").innerHTML=[220000,330000,440000].map(g=>{const x=r.point(g);return '<tr><th>'+ten(g)+'만 원</th><td>'+won(x.unit)+'</td><td class="'+(x.possible?'positive':'negative')+'">'+count(x.need)+'</td><td>'+(x.need===null?"—":percent(100*x.need/d.inquiries))+'</td></tr>';}).join("");
 }
+function infoPaint(d){
+  const s=inputs('product'), v=informationCalc(d,s);
+  const inside=v.possible&&s.gross>=v.bottom&&s.gross<=v.top;
+  put('bothBadge',inside?'가정 내 일치':'현재 제시가 제외');
+  get('bothBadge').classList.toggle('stop',!inside);
+  put('window',v.possible?won(v.bottom)+' ~ '+won(v.top):v.bottom===null?'판매 조건 재확인':'겹치는 가격 없음');
+  put('whyWindow',v.bottom===null?'처리 가능한 유효 주문과 판매 가정을 확인하세요.':inside?'두 경계 안에 있지만 실측 검증은 남아 있습니다.':(v.top<s.gross?'편익 상한을 '+won(s.gross-v.top)+' 초과합니다.':'원가 하한에 '+won(v.bottom-s.gross)+' 미달합니다.'));
+  put('seller',v.bottom===null?'—':won(v.bottom));put('buyer',won(v.top));put('proposed',won(s.gross));
+  const rows=[['완전한 판별의 가치',v.perfect],['무료 판별의 가치',v.free],['유료 판별의 가치',v.paid],['추가 확인 비용',-d.expense],['무료 대비 추가 가치',v.extra],['제시가 지불 후 순편익',v.net]];
+  get('infoBreakdown').innerHTML=rows.map(([k,n])=>'<tr><th>'+k+'</th><td class="'+(n<0?'negative':'positive')+'">'+signed(n)+'</td></tr>').join("");
+  put('infoAssumptions','월 '+s.inquiries+'건 문의 · '+s.orders+'건 주문 · 건당 '+s.hours+'시간 · 평균 환불 '+percent(s.refund)+' · 하한은 올림, 상한은 내림.');
+}
 function render(){
   if(current==="decision")return;
   const err=get(current+"Error"),box=get(current+"Result");
   try{
     const d=inputs(current);
-    (current==="building"?ownerPaint:productPaint)(d);
+    (current==="building"?ownerPaint:current==="product"?productPaint:infoPaint)(d);
     err.hidden=true;box.hidden=false;
   }catch(e){
     err.textContent=e.message;err.hidden=false;box.hidden=true;
@@ -358,10 +417,12 @@ function render(){
 const headings={
   building:[get("mainTitle").textContent,get("mainIntro").textContent],
   product:["건물 분석으로 수익을 낼 수 있을까?","모든 문의를 검토하는 시간부터 환불까지 포함합니다. 유료 분석이 필요한 건물만 적격으로 분류하세요."],
+  information:["보고서에 돈을 낼 이유가 있을까?","무료 대안보다 나아지는 정도와 제공자 원가를 비교합니다. 정확도와 상태별 손익은 가정입니다."],
   decision:["어떤 조건에서 다시 볼까?","광고에서 읽은 사실과 합성 모형으로 검토한 조건을 분리해 기록했습니다."]
 };
 function change(page){
   current=page;
+  get("jump").hidden=page==="decision";get("jump").href="#"+page+"Result";
   for(const k of Object.keys(headings))get(k).hidden=k!==page;
   document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));
   put("mainTitle",headings[page][0]);put("mainIntro",headings[page][1]);
@@ -375,6 +436,11 @@ function reset(section){
 function edit(obj){for(const [k,v] of Object.entries(obj))get(k).value=v;render();}
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>change(b.dataset.page));
 document.querySelectorAll("[data-price]").forEach(b=>b.onclick=()=>edit({gross:b.dataset.price}));
+get('y1').onclick=()=>edit(siteExamples.Y1);
+get('goSales').onclick=()=>change("product");
+get('near').onclick=()=>edit({accuracy:89});
+get('equal').onclick=()=>edit({accuracy:get('baseline').value});
+get('resetValue').onclick=()=>reset("information");
 get('ss').onclick=()=>edit(siteExamples.SS);get('sm').onclick=()=>edit(siteExamples.SM);
 get('resetSite').onclick=()=>reset('building');
 get('resetProduct').onclick=()=>reset('product');
