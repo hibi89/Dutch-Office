@@ -15,13 +15,13 @@ def qualify(hours, rival=80_000, tax=1):
     return (12*PRICE+SETUP)*tax+20_000 <= .8*12*min(hours*20_000, rival)
 
 
-def operate(sites, firms, n, seed, *, support=1, exit_rate=.01, lost=0, development=3_000_000):
+def operate(sites, firms, n, seed, *, months=12, support=1, exit_rate=.01, lost=0, development=3_000_000):
     rng, payment = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2)]
     active = np.full(n, firms-lost, dtype=np.int64)
-    hours, margin = np.zeros((2, 12, n))
+    hours, margin = np.zeros((2, months, n))
     bank = np.full(n, -1_200_000., dtype=float)
     need = -bank
-    for t in range(12):
+    for t in range(months):
         billed = sites*active*(PRICE+(SETUP if t == 0 else 0))
         bad = payment.binomial(active, .03)
         paid = sites*(active-bad)*(PRICE+(SETUP if t == 0 else 0))
@@ -30,7 +30,7 @@ def operate(sites, firms, n, seed, *, support=1, exit_rate=.01, lost=0, developm
         need = np.maximum(need, cash_cost-bank)
         bank += paid-cash_cost
         margin[t] = paid-cash_cost-hours[t]*30000
-        if t < 11:
+        if t < months-1:
             active -= rng.binomial(active, exit_rate)
     net = margin.sum(axis=0)-development
     last = margin[-3:].mean(axis=0)
@@ -56,7 +56,10 @@ def presales(sites, firms, values, limit, prob, stop, seed=VERIFY+100):
     count, costs, used = np.zeros((3, n), dtype=np.int64)
     for j in range(limit):
         expense = 45_000+(600_000 if j % 12 == 0 else 0)
-        try_next = (count < firms) & (costs+expense <= stop)
+        # Without the next month's fixed cost no later contact can be pursued.
+        if (j//12+1)*600_000+(j+1)*45_000 > stop:
+            break
+        try_next = count < firms
         used += try_next
         costs += expense*try_next
         count += (rng.random(n) < eligible*prob) & try_next
@@ -69,6 +72,31 @@ def presales(sites, firms, values, limit, prob, stop, seed=VERIFY+100):
                 launch_pct=100*start.mean(), goal_pct=100*target.mean(),
                 profitable_pct=100*(total > 0).mean(), mean=total.mean(),
                 median=np.median(total), p05=np.percentile(total, 5))
+
+
+def small_pool(n=N):
+    seed = 200270101
+    rng = np.random.default_rng(seed)
+    signals = rng.random((3, 12, n))
+    values = {k: operate(15, k, n, seed+k, months=11) for k in (2, 3, 4)}
+    for contacts in (4, 8, 12):
+        cost = 600_000+45_000*contacts
+        for eligible in (.75, .25):
+            for buy in (.125, .25, .5):
+                fit, yes, stay = signals[:, :contacts]
+                orders = np.minimum(4, ((fit < eligible) & (yes < buy) & (stay < .9)).sum(axis=0))
+                for threshold in (2, 3, 4):
+                    net = np.full(n, -float(cost))
+                    ok = np.zeros(n, bool)
+                    for k in range(threshold, 5):
+                        profit, final, viable, *_ = values[k]
+                        net += np.where(orders == k, profit, 0)
+                        ok |= (orders == k) & viable & (final >= 1_000_000) & (profit > cost)
+                    yield dict(contacts=contacts, eligible=eligible, buy=buy, threshold=threshold,
+                               seed=seed, paths=n, expense=cost,
+                               start_pct=100*(orders >= threshold).mean(),
+                               profit_pct=100*(net > 0).mean(), target_pct=100*ok.mean(),
+                               mean=net.mean(), median=np.median(net), p05=np.percentile(net, 5))
 
 
 def run(out):
@@ -99,6 +127,7 @@ def run(out):
     save(out/"anchor_grid.csv", table)
     save(out/"anchor_stress.csv", stress)
     save(out/"anchor_funnel.csv", funnel)
+    save(out/"small_pool.csv", list(small_pool()))
 
 
 if __name__ == "__main__":
