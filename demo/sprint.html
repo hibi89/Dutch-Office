@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>더치오피스 · 1월 2일 의사결정</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ec;color:#143b34;font:16px/1.7 'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header>div{max-width:1060px;margin:auto;padding:22px}header{background:#0f3d36;color:white;padding:24px 0}header b{color:#cdef97;letter-spacing:.14em;font-size:13px}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.25;margin:15px 0}h1,h2,h3{letter-spacing:-.045em}h2{margin:0 0 12px;font-size:1.45rem}p{margin:8px 0 15px}small,label{font-size:.88rem}
+article{background:white;border:1px solid #d8ded1;border-radius:16px;padding:24px;margin:16px 0 24px}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#116447;text-underline-offset:4px}button,input,select{font:inherit;color:inherit;padding:8px;border-radius:8px;border:1px solid #a7b9af;background:white;max-width:100%}input,select{display:block;width:100%}button{cursor:pointer;padding:7px 12px}button:hover{background:#edf8d8}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:#eff4ea;padding:13px;border-radius:10px}.tile strong{font-size:clamp(20px,3vw,29px);display:block;letter-spacing:-.05em}
+.warn{background:#fff1de;color:#823d1d;border-radius:10px;padding:14px;margin:15px 0}.item{display:grid;grid-template-columns:155px 1fr 80px;align-items:center;gap:12px;font-size:.93rem;margin:13px 0}.item b{text-align:right}.bar{height:14px;background:#e4ece6;border-radius:5px;overflow:hidden}.bar span{display:block;height:100%;background:#16725b}.item:last-child .bar span{background:#c26a3d}
+summary{cursor:pointer;font-weight:bold}li{margin-bottom:8px}ol{padding-left:23px}.sub{color:#536c64}footer{padding:0 0 28px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+@media(max-width:670px){main,header>div,article{padding:15px}.grid{grid-template-columns:1fr 1fr;gap:8px}.tile:last-child{grid-column:1/-1}.item{grid-template-columns:104px 1fr 68px;gap:6px;font-size:13px}}
+@media print{#model,#decision,header{display:none}header,body,article{background:white;color:#11322c}header b{color:#11322c}nav,.controls,button,footer{display:none}article{break-inside:avoid}body{font-size:10pt}.grid{grid-template-columns:repeat(3,1fr)}#quote{break-before:auto}main{padding:0}}
+</style></head><body><header><div><b>DUTCH OFFICE　/　2027.01.02</b><h1>한 층 비용 검토서, 판매할 수 있을까?</h1>현재 판정은 판매 보류입니다. 주문 흐름을 먼저 시험한 뒤, 고객에게 전달할 한 장과 실제 증거를 분리해 확인합니다.</div></header>
+<main><nav><a href="#model">01 모의 영업</a><a href="#quote">02 비용 대조</a><a href="#decision">03 출시 판단</a></nav>
+<article id="model"><h2>01　같은 주문이 끝까지 남는 비율</h2>
+<label>6개 영업월 가정 선택<select id="scenario">
+<option value="p80_3750">적격 결제 80% · 유입비 3,750원</option>
+<option value="p80_0">적격 결제 80% · 유입비 0원</option>
+<option value="p65_3750">적격 결제 65% · 유입비 3,750원</option>
+<option value="p65_0">적격 결제 65% · 유입비 0원</option>
+<option value="p50_3750">적격 결제 50% · 유입비 3,750원</option>
+<option value="p50_0">적격 결제 50% · 유입비 0원</option>
+<option value="half">80% · 마지막 석 달 문의 절반</option>
+<option value="weak_proof">80% · 편익 증빙 75%</option>
+<option value="late">80% · 정시 납품 95%</option>
+<option value="rework">80% · 제작 4.5시간과 환불 10%</option>
+<option value="scarce">80% · 적격 문의 10%</option></select></label>
+<p class="sub"><small>기본 월평균 문의 80건 · 적격 25% · 총액 28만 원 · 환불 5% · 환불 제외 고객 중 편익 증빙 90% · 정시 98%. 하단 다섯 변형은 유입비 3,750원입니다. 가상 고객만 사용했습니다.</small></p>
+<div class="grid" id="summary" aria-live="polite"></div><div id="bars"></div>
+<div class="warn" id="interpret"></div>
+<small>각 행의 분모는 같은 3만 경로입니다. 뒤 기준은 앞 기준을 모두 포함합니다. 선지출 95백분위는 대표 노동비 현금 인출 없이 한 달 후 정산한 가정입니다. 실제 현금 한도나 출시 확률이 아닙니다.</small></article>
+<article id="quote"><h2>02　한 층 비용 대조표</h2>
+<p>동일 층의 초안과 기존 견적을 대조합니다. 예시는 합성 자료입니다. 금액 단위는 만 원입니다. 원본 서류나 고객 식별정보를 넣지 마세요.</p>
+<div class="controls"><button id="reset">합성 예시</button><button id="dup">관리비 중복</button><button id="unknown">관리비 미상</button><button id="print">이 표만 인쇄</button></div>
+<div class="grid" id="numbers"></div><div class="grid">
+<label>월세·관리비 표기<select id="tax"><option value="net">공급가 · VAT 10% 추가</option><option value="gross">총액 · 추가 없음</option><option value="">미확인</option></select></label>
+<label>관리비 처리<select id="included"><option value="no">별도</option><option value="yes">월세에 이미 포함</option><option value="">미확인</option></select></label>
+<label>관리비 외 월 추가비<select id="overlap"><option value="no">별도 비용 확인</option><option value="yes">이미 관리비에 포함</option><option value="">미확인</option></select></label></div>
+<div class="warn" id="review" aria-live="polite"></div><div id="detail"></div>
+<small>보증금 원금은 별도 자금입니다. 기회비용 연 3%, 시설비 24개월 배분, 공제 전 청구액 기준입니다. 차액은 실제 절감액이 아닙니다. 대안 예산은 같은 기간과 세금 기준으로 입력합니다. 제출 전 원본·용도·권한과 검산자를 확인하세요.</small></article>
+<article id="decision"><h2>03　1월 2일 결재 안건</h2><ol>
+<li><b>출점과 유료 판매 보류.</b> 실제 독립 고객 수와 대사 완료 월수는 미확인입니다. 공간은 복합 불리 조건을 통과하지 못했습니다.</li>
+<li><b>무료 검토로 끝낼 건을 먼저 제외.</b> 직접 계산과 무료 견적만으로 선택이 같다면 유료 제안은 하지 않습니다. 단순 계산 차이는 고객 편익에서 제외합니다.</li>
+<li><b>승인 후 확인할 첫 증거.</b> 실제 무료 견본의 기존 대안, 정정 근거, 고객이 피한 지출, 작업 시간과 독립 검산을 기록합니다. 유료 전환은 별도 승인입니다.</li></ol>
+<p>실제 출시에는 승인된 유료 시험의 연속 3개 마감월, 준비비 회수, 독립 고객 30곳 이상, 편익 비율의 95% 하한 70%, 정시 95%, 미해결 사고 0건과 책임자 승인이 필요합니다.</p>
+<a href="https://github.com/hibi89/Dutch-Office/blob/research/busan-pilot/docs/cycle/SPRINT.md">실행 순서와 판정 근거</a> · <a href="https://github.com/hibi89/Dutch-Office/blob/research/busan-pilot/docs/cycle/LAUNCH2027.md">연말 원안</a></article>
+<footer>오프라인 연구용 · 입력을 저장하거나 전송하지 않습니다. 링크를 누르면 GitHub가 열립니다.</footer></main>
+<script id="engine">
+const records=[{"scenario":"p50_0","seed":"160270102","paths":"30000","net_mean":"-2189680.777576","net_p05":"-4000059.090909","cash_p95":"1626000.0","stop_pct":"2.433333","recover_pct":"2.643333","repeat_pct":"1.793333","volume_pct":"1.793333","value_pct":"1.33","service_pct":"1.183333","stress_pct":"1.183333"},{"scenario":"p50_3750","seed":"160270102","paths":"30000","net_mean":"-3887950.589242","net_p05":"-5043747.272727","cash_p95":"1963850.0","stop_pct":"37.25","recover_pct":"0.036667","repeat_pct":"0.023333","volume_pct":"0.023333","value_pct":"0.02","service_pct":"0.02","stress_pct":"0.02"},{"scenario":"p65_0","seed":"160270102","paths":"30000","net_mean":"201347.613939","net_p05":"-1801963.636364","cash_p95":"1699600.0","stop_pct":"0.016667","recover_pct":"55.803333","repeat_pct":"42.69","volume_pct":"42.623333","value_pct":"30.01","service_pct":"27.44","stress_pct":"27.44"},{"scenario":"p65_3750","seed":"160270102","paths":"30000","net_mean":"-1602352.155455","net_p05":"-3592158.409091","cash_p95":"2033700.0","stop_pct":"1.313333","recover_pct":"9.853333","repeat_pct":"6.653333","volume_pct":"6.653333","value_pct":"5.34","service_pct":"4.943333","stress_pct":"4.943333"},{"scenario":"p80_0","seed":"160270102","paths":"30000","net_mean":"2604423.429091","net_p05":"386866.363636","cash_p95":"1773200.0","stop_pct":"0.0","recover_pct":"97.306667","repeat_pct":"87.12","volume_pct":"87.11","value_pct":"63.03","service_pct":"57.91","stress_pct":"57.91"},{"scenario":"p80_3750","seed":"160270102","paths":"30000","net_mean":"804641.155758","net_p05":"-1384122.045455","cash_p95":"2102500.0","stop_pct":"0.006667","recover_pct":"71.883333","repeat_pct":"55.293333","volume_pct":"55.293333","value_pct":"42.853333","service_pct":"39.286667","stress_pct":"39.286667"},{"scenario":"half","seed":"160270102","paths":"30000","net_mean":"-1580320.00197","net_p05":"-3465613.636364","cash_p95":"2102500.0","stop_pct":"0.48","recover_pct":"9.176667","repeat_pct":"1.326667","volume_pct":"1.22","value_pct":"0.836667","service_pct":"0.703333","stress_pct":"0.703333"},{"scenario":"weak_proof","seed":"160270102","paths":"30000","net_mean":"804641.155758","net_p05":"-1384122.045455","cash_p95":"2102500.0","stop_pct":"0.006667","recover_pct":"71.883333","repeat_pct":"55.293333","volume_pct":"55.293333","value_pct":"2.073333","service_pct":"1.916667","stress_pct":"1.916667"},{"scenario":"late","seed":"160270102","paths":"30000","net_mean":"804641.155758","net_p05":"-1384122.045455","cash_p95":"2102500.0","stop_pct":"0.006667","recover_pct":"71.883333","repeat_pct":"55.293333","volume_pct":"55.293333","value_pct":"42.853333","service_pct":"22.823333","stress_pct":"22.823333"},{"scenario":"rework","seed":"160270102","paths":"30000","net_mean":"-4413954.164091","net_p05":"-5213609.772727","cash_p95":"2102500.0","stop_pct":"63.37","recover_pct":"0.0","repeat_pct":"0.0","volume_pct":"0.0","value_pct":"0.0","service_pct":"0.0","stress_pct":"0.0"},{"scenario":"scarce","seed":"160270102","paths":"30000","net_mean":"-4906034.788485","net_p05":"-5446794.772727","cash_p95":"1887066.136364","stop_pct":"99.62","recover_pct":"0.0","repeat_pct":"0.0","volume_pct":"0.0","value_pct":"0.0","service_pct":"0.0","stress_pct":"0.0"}];
+const fields={area:["전용면적 ㎡",330],supply:["공급면적 ㎡",400],rent:["월세",300],mg:["월 관리비",90],other:["월 추가비 총액",20],deposit:["보증금 원금",5000],fit:["일회 시설비 총액",240],draft:["기존 월 비용 초안",430],limit:["월 허용 예산",450]};
+function quote(d){
+  for(const key of Object.keys(fields)){
+    const v=d[key];
+    if(!Number.isFinite(v)||v<0||v>1e8)throw Error(fields[key][0]+" 확인 필요");
+  }
+  if(!d.area||d.supply<d.area)throw Error("전용·공급면적 확인 필요");
+  if(!["gross","net"].includes(d.tax)||!["yes","no"].includes(d.included)||!["yes","no"].includes(d.overlap))throw Error("세금과 중복 범위 확인 필요");
+  const charge=(d.rent+(d.included==="yes"?0:d.mg))*(d.tax==="net"?1.1:1)+(d.overlap==="yes"?0:d.other);
+  const cost=Math.round((charge+d.deposit*.03/12+d.fit/24)*1e8)/1e8;
+  return {cost,charge,py:cost/(d.area*.3025),delta:cost-d.draft,flip:(d.draft<=d.limit)!==(cost<=d.limit)};
+}
+</script>
+<script>
+const by=k=>document.getElementById(k),fmt=x=>Number(x).toLocaleString('ko-KR',{maximumFractionDigits:2}),amount=x=>fmt(x/10000)+'만 원';
+function paint(){
+ const r=records.find(x=>x.scenario===by('scenario').value);
+ by('summary').innerHTML=[['준비비 차감 후 평균',r.net_mean],['손익 하위 5% 지점',r.net_p05],['선지출 95백분위',r.cash_p95]].map(([k,v])=>'<div class="tile"><small>'+k+'</small><strong>'+amount(v)+'</strong></div>').join('');
+ by('bars').innerHTML=[['준비비 회수','recover_pct'],['석 달 연속 흑자','repeat_pct'],['독립 고객 30곳','volume_pct'],['고객 편익 증빙','value_pct'],['정시 납품','service_pct'],['유입 충격 손실 한도','stress_pct']].map(([k,v])=>'<div class="item"><span>'+k+'</span><div class="bar"><span style="width:'+r[v]+'%"></span></div><b>'+fmt(r[v])+'%</b></div>').join('');
+ by('interpret').textContent='재무와 반복 흑자 기준을 통과한 '+fmt(r.repeat_pct)+'% 중 고객 수·편익·납기와 충격 기준까지 남은 경로는 전체의 '+fmt(r.stress_pct)+'%입니다. 실제 증빙과 판매 승인은 별도입니다.';
+}
+by('numbers').innerHTML=Object.entries(fields).map(([id,[label]])=>'<label>'+label+'<input type="number" min="0" step="any" id="'+id+'"></label>').join('');
+function show(){
+ by('detail').textContent='';
+ try{
+ const d=Object.fromEntries(Object.keys(fields).map(k=>[k,by(k).valueAsNumber]));
+ for(const k of ['tax','included','overlap'])d[k]=by(k).value;
+ const v=quote(d);
+ by('review').textContent='재계산 월 '+fmt(v.cost)+'만 원 · 초안 차이 '+fmt(v.delta)+'만 원 · 예산 '+(v.cost>d.limit?'초과':'이내')+(v.flip?' · 초안의 예산 판정이 바뀝니다.':' · 초안의 예산 판정이 유지됩니다.');
+ by('detail').textContent='월 청구 '+fmt(v.charge)+'만 원 + 보증금 기회비용 '+fmt(d.deposit*.03/12)+'만 원 + 시설비 배분 '+fmt(d.fit/24)+'만 원. 전용 평당 '+fmt(v.py)+'만 원.';
+ }catch(e){by('review').textContent='판단 보류 · '+e.message;}
+}
+function reset(){for(const [k,[,v]] of Object.entries(fields))by(k).value=v;by('tax').value='net';by('included').value='no';by('overlap').value='no';show()}
+by('scenario').onchange=paint;by('quote').oninput=show;by('quote').onchange=show;
+by('reset').onclick=reset;
+by('dup').onclick=()=>{reset();by('included').value='yes';show()};
+by('unknown').onclick=()=>{reset();by('mg').value='';show()};
+by('print').onclick=()=>window.print();reset();paint();
+</script></body></html>
