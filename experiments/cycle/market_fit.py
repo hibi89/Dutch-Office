@@ -56,3 +56,34 @@ def prices():
 def run(out, diagnostic_tests):
     save(out/"price_window.csv", compare(diagnostic_tests))
     save(out/"price_risk.csv", list(prices()))
+
+
+def cost_envelope(report, inquiries, orders):
+    """Single-variable thresholds at a fixed number of orders with other costs held fixed."""
+    if (type(orders) is not int or type(inquiries) is not int
+            or not 1 <= orders <= inquiries or orders > report.capacity(inquiries)
+            or not report.wage):
+        raise ValueError("unsupported operating point")
+    spare = orders*report.unit-report.fixed-inquiries*report.lead
+    time_limit = (report.limit-report.fixed_hours-inquiries*report.review_hours)/orders
+    return dict(max_hours=min(time_limit, report.hours+spare/(orders*report.wage)),
+                max_traffic=report.traffic+spare/inquiries, fixed_orders_profit=spare)
+
+
+def conditioned():
+    for gross in (280_000, 330_000):
+        for hours in (3, 4.5, 6):
+            r = Report(gross=gross, hours=hours)
+            for pool in (8, 20, 40):
+                for conversion in (.25, .50, .70, .80, 1):
+                    yield dict(gross=gross, hours=hours, inquiries=80, eligible=pool,
+                               conditional_pct=conversion*100, needed=r.threshold(80)["paid_needed"],
+                               **exact_month(r, 80, conversion, pool))
+
+
+def costs(out):
+    save(out/"eligible_risk.csv", list(conditioned()))
+    save(out/"labor_limits.csv", [
+        dict(gross=gross, hours=h, inquiries=80, orders=16,
+             **cost_envelope(Report(gross=gross, hours=h), 80, 16))
+        for gross in (280_000, 330_000) for h in (3, 4.5, 6)])

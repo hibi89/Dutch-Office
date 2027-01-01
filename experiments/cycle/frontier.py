@@ -46,15 +46,18 @@ def probability(n, k, p):
     return comb(n, k)*p**k*(1-p)**(n-k)
 
 
-def exact_month(report, inquiries, conversion):
+def exact_month(report, inquiries, conversion, eligible=None):
     """Finite binomial sum, bounded orders. Refunds are conditional on fulfilled orders."""
     t = report.threshold(inquiries)
-    cap = min(inquiries, t["capacity"])
+    eligible = inquiries if eligible is None else eligible
+    if type(inquiries) is not int or type(eligible) is not int or not 0 <= eligible <= inquiries:
+        raise ValueError("invalid eligible pool")
+    cap = min(eligible, t["capacity"])
     if not 0 <= conversion <= 1:
         raise ValueError("conversion")
     mass = [0.]*(cap+1)
-    for k in range(inquiries+1):
-        mass[min(k, cap)] += probability(inquiries, k, conversion)
+    for k in range(eligible+1):
+        mass[min(k, cap)] += probability(eligible, k, conversion)
     profit = loss = total = 0.
     for orders, p in enumerate(mass):
         for refunds in range(orders+1):

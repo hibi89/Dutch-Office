@@ -59,6 +59,7 @@ def run(out):
     market_fit.run(out, diagnostic.run(out))
     field.run(out)
     precision.run(out)
+    market_fit.costs(out)
 
 
 if __name__ == "__main__":
