@@ -8,6 +8,7 @@ from experiments.balance.search import wilson
 from .core import (HORIZON, Market, PRICE, CUT, PROCESSING, VAT, PER_FIRM, PER_REQUEST,
                    FEE, SUPPORT, ONBOARD, JOIN, PREMIUM, PLATFORM_MIN, alternative, setup)
 
+LIGHT = dict(fee=100_000, support=35_000, join=1_000, onboard=30_000)
 WINDOW = 3
 CASES = (
     Market(),
