@@ -1,0 +1,8 @@
+id,as_of,market,type,first2_pp,extra_pp,opens,closes,min_paid,capacity,limit,url
+HS,2027-01-01,서면,ask,4000,1000,9,23,1,14,12월 3일 수정 표기·기본 2시간·추가 1시간·쿠폰 매회 적용 미확인·기존 3천 원 노출 별도 민감도,https://www.daangn.com/kr/local-profile/하이스퀘어-스터디룸-m3f511xeakx5/
+SUM,2027-01-01,서면,ask,5000,2500,18,24,3,6,평일 저녁 1인 시간당 2500원·2시간 이상·공휴일 제외,https://www.spacecloud.kr/space/37784
+W,2027-01-01,부전동,ask,3000,1500,12,21,2,4,A룸 2~4인·시간당 1500원·종료시각 이후 제외·실제 잔여 시간표 미확인,https://www.spacecloud.kr/space/2810
+SUGAR,2027-01-01,서면,excluded,,,,,,,시간당 방 15000원·20시 종료·8인·시험 일정과 불일치,https://www.spacecloud.kr/space/82076
+BOX,2027-01-01,서면,excluded,,,,,,,월~목 18~22시 예약 불가 공지·선점 원인 불명,https://www.spacecloud.kr/space/57640
+MEMBER,2027-01-01,서면,excluded,,,,,,,기존 입주사 하루 2시간 무료·외부팀 저녁 사용 미확인,https://www.0point9m.com/29/?bmode=view&idx=148744429
+POST,2027-01-01,서면,notice,,,,,,,2024-09-22 모집 예시 7인 계획·평일 19시30분부터 2시간 이상 월4회 1인 2만원 음료 포함·결제 관측 아님,https://www.inflearn.com/studies/1387301/부산-서면-기술을-넘어-프로덕트를-고민하는-사람들을-위한-오프라인-리액트-스터디

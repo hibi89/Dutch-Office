@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>더치오피스 · 저녁 회의실 한 칸</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e33;font:16px/1.58 system-ui,'Malgun Gothic',sans-serif;background:#f3f2eb;word-break:keep-all}
+main,header>div{max-width:1040px;padding:24px;margin:auto}header{background:#103b3e;color:white}header b{font-size:.8rem;letter-spacing:.12em;color:#a7ecd6}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,4.6vw,44px);line-height:1.24;letter-spacing:-.05em;margin:10px 0}h2{font-size:1.2em;letter-spacing:-.04em}
+main{padding-top:18px}section{border:1px solid #dedfd6;border-radius:15px;background:white;padding:20px;margin-bottom:14px}
+.row,.week,.inputs{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.week{grid-template-columns:repeat(5,1fr);margin-top:18px;gap:5px}
+.week div{border-radius:6px;padding:7px 2px;text-align:center;font-size:.86em;background:#80dbc7;color:#113837;font-weight:700}.week .b{background:#ffcd82}.week .empty{background:#265154;color:#d9e8e7}
+.row{margin:15px 0}.tile{background:#eef6f1;border-radius:10px;padding:15px}.tile strong{display:block;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.045em;color:#0b6053}
+.tile span,label,small,footer{font-size:.87rem;color:#465e62}.tile.bad,.warn{background:#fff1df}.bad strong,.warn{color:#8b3815}
+#verdict{padding:11px;border-radius:8px;margin-bottom:10px;background:#edf3f4}#verdict.warn{background:#fff1df}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;border:1px solid #96a9aa;border-radius:7px;padding:8px;background:white}
+button{cursor:pointer;font-size:.88em}input,select{display:block;width:100%;margin-top:5px;font-size:1rem;color:#182e33}button:hover{background:#e5f7ec}
+.inputs{margin:14px 0}summary{font-weight:700;cursor:pointer}section p{margin-top:9px}a{color:#11605d;text-underline-offset:3px}footer{padding:0 2px}
+@media(max-width:750px){.inputs,.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px}header>div,main,section{padding:14px}body{font-size:15px}.week div{font-size:.8em}}
+@media print{button{display:none}section{break-inside:avoid}body{background:white;font-size:12px}header{background:white;color:#182e33}header b{color:#182e33}}
+</style></head>
+<body><header><div><b>DUTCH OFFICE　 /　 부산 서면　 03</b>
+<h1>퇴근 후 회의실, 얼마가 남을까?</h1>
+<p>낮에는 기존 회사가 씁니다. 저녁에는 한 팀이 한 번에 방 전체를 씁니다. 팀당 월 8회, 저녁 7시부터 10시까지입니다.</p>
+<div class="week"><div id="mon">월 · A팀</div><div id="tue" class="b">화 · B팀</div><div id="wed">수 · A팀</div><div id="thu" class="b">목 · B팀</div><div class="empty">금 · 예비</div></div>
+</div></header>
+<main><section aria-live="polite">
+<h2>한 방에서 달라지는 월 손익</h2>
+<div class="row">
+<div class="tile">주간 회사<strong id="day"></strong><span>순비용 절감</span></div>
+<div class="tile">저녁 한 팀<strong id="guest"></strong><span>대안 대비 절감</span></div>
+<div class="tile">건물주<strong id="owner"></strong><span>기존 임대 대비 증가</span></div>
+<div class="tile">더치오피스<strong id="service"></strong><span>본사 고정비 차감 전</span></div>
+</div>
+<p id="verdict"></p><p id="rent"></p><p id="money"></p><p id="buyer"></p>
+</section>
+<section>
+<nav><h2>내 조건으로 계산하기</h2><button id="reset" type="button">예시로 복원</button></nav>
+<p>금액은 원 단위입니다. 저녁 이용료와 대안은 결제 총액, 사업자 손익과 월세는 부가세를 제외한 금액입니다. 모든 초기값은 시험 조건입니다.</p>
+<div class="inputs">
+<label>이용 팀 수<select id="count"><option value="2">2팀 · 월 16회</option><option value="1">1팀 · 월 8회</option><option value="0">공실</option></select></label>
+<label>저녁 한 팀 월 이용료<input type="number" id="price" value="242000"></label>
+<label>대신 빌릴 방의 1회 총액<input type="number" id="other" value="40000"></label>
+<label>실제 사용 횟수 / 팀<input type="number" id="visits" value="8"></label>
+<label>기존 주간 월세<input type="number" id="rent0" value="1000000"></label>
+<label>팀당 월세 인하액<input type="number" id="credit" value="70000"></label>
+<label>더치오피스 월 관리료<input type="number" id="fee" value="90000"></label>
+<label>직접 관리비 절감 추정액<input type="number" id="diy" value="90000"></label>
+</div>
+<details><summary>전기료, 정리 시간, 지원 원가 바꾸기</summary>
+<div class="inputs">
+<label>주간 추가 부담 / 팀<input type="number" id="dayCost" value="10000"></label>
+<label>야간 추가 부담 / 팀<input type="number" id="guestCost" value="10000"></label>
+<label>건물 운영비 증가 / 팀<input type="number" id="ownerCost" value="30000"></label>
+<label>원격 지원 원가 / 팀<input type="number" id="support" value="5000"></label>
+<label>기본 유지비 / 방<input type="number" id="idle" value="5000"></label>
+<label>이용 중 추가비 / 방<input type="number" id="active" value="5000"></label>
+</div></details>
+<p><small>8인 팀, 3시간으로 계산한 <a href="https://www.daangn.com/kr/local-profile/하이스퀘어-스터디룸-m3f511xeakx5/">서면 하이스퀘어 공개 단가</a>가 회당 4만 원입니다. 실제 할인이나 무료 대안이 있으면 바꾸세요. 결석해도 월 이용료는 같습니다. 직접 관리비 절감액에는 건물주가 실제 줄일 수 있는 업무만 넣으세요.</small></p>
+</section>
+<section><h2>첫 거래 전에 확인할 세 가지</h2>
+<p><b>① 야간 수요</b>　서로 다른 요일을 원하는 두 업체가 이전 대관비와 필요한 횟수를 확인하고 같은 조건으로 다시 구매할 의사가 있는지 봅니다.</p>
+<p><b>② 주간 권리</b>　주간 업체가 동의하고 건물주가 쓰는 시간을 나눠 직접 공급할 수 있는지 확인합니다. 출입, 자료 보안, 손해 책임, 소방과 보험, 전대·중개 검토가 필요합니다.</p>
+<p><b>③ 유료 관리 가치</b>　기존 출입 장치로 시간 제한과 퇴실 확인을 시험합니다. 건물주가 직접 하는 편이 더 싸면 관리료를 받을 근거가 약합니다.</p>
+</section>
+<footer>연구용 월 손익 예시 · 2027.01.01 · 실제 주문, 승인, 거래 없음. 일회성 설치비, 신규 영업비, 공실, 교체, 개발비는 <a href="https://github.com/hibi89/Dutch-Office/blob/research/busan-pilot/docs/cycle/EVENING.md">첫해 분석</a>에서 따로 봅니다. 입력은 전송하거나 저장하지 않습니다.</footer>
+</main>
+<script id="engine">
+function calc(d){
+ const keys=['count','price','other','visits','rent0','credit','fee','diy','dayCost','guestCost','ownerCost','support','idle','active'];
+ if(keys.some(k=>!Number.isSafeInteger(d[k])||d[k]<0||d[k]>1e9)||d.count>2||d.visits>8||
+    d.price===0||d.rent0<d.credit*d.count)throw Error('팀 수, 월세 인하액, 입력 범위를 확인하세요. 금액은 0~10억 원의 정수, 이용료는 양수, 횟수는 0~8회입니다.');
+ const n=d.count, fee=n?d.fee:0, beforeTax=Math.round(d.price*10/11);
+ const day=n*(d.credit-d.dayCost),guest=n?d.other*d.visits-d.price-d.guestCost:null;
+ const owner=n*(beforeTax-d.credit-d.ownerCost)-fee;
+ const service=fee-d.idle-(n?d.active:0)-n*d.support;
+ return {day,guest,owner,service,fee,room:n*beforeTax,rent:d.rent0-d.credit*n,
+   saves:n?d.diy-fee:0,minimum:d.other?Math.floor((d.price+d.guestCost)/d.other)+1:null};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id), inputs=Array.from(document.querySelectorAll('input,select'));
+const won=x=>x.toLocaleString('ko-KR')+'원';
+function render(){
+ const d=Object.fromEntries(inputs.map(e=>[e.id,e.value.trim()===''?NaN:Number(e.value)]));
+ const show=(key,value)=>el(key).textContent=value;
+ for(const k of ['mon','wed','tue','thu']){
+   const a=['mon','wed'].includes(k), filled=d.count>=(a?1:2);
+   el(k).className=filled?(a?'':'b'):'empty';
+   show(k,({mon:'월',tue:'화',wed:'수',thu:'목'})[k]+' · '+(filled?(a?'A팀':'B팀'):'비움'));
+ }
+ el('verdict').className='warn';
+ for(const k of ['day','guest','owner','service','rent','buyer','money'])show(k,'');
+ try{
+  const r=calc(d);
+  for(const k of ['day','guest','owner','service']){
+   el(k).parentElement.classList.toggle('bad',r[k]!==null&&r[k]<=0);
+   show(k,r[k]===null?'이용 없음':(r[k]>0?'+':'')+won(r[k]));
+  }
+  const stop=[['day','주간 회사'],['guest','저녁 팀'],['owner','건물주'],['service','더치오피스']].filter(([k])=>r[k]<=0).map(p=>p[1]);
+  if(!d.count)show('verdict','저녁 이용이 없으면 월세 인하와 관리료가 멈춥니다. 더치오피스의 기본 유지비는 남습니다.');
+  else if(stop.length)show('verdict',stop.join(' · ')+' 측의 추가 이익이 없습니다. 조건을 다시 살펴야 합니다.');
+  else if(r.saves<=0)show('verdict',r.saves===0?'네 주체의 월 손익은 개선됩니다. 건물주가 직접 운영해도 비용이 같아 유료 관리의 이점은 아직 없습니다.':'건물주가 직접 운영하면 월 '+won(-r.saves)+' 더 남습니다. 유료 관리의 이점이 없습니다.');
+  else {show('verdict','네 주체 모두 월 손익이 개선되고 건물주는 직접 운영할 때보다 '+won(r.saves)+' 아낍니다. 실제 수요와 첫해 비용은 따로 확인해야 합니다.');el('verdict').className='';}
+  show('rent','주간 월세 '+won(d.rent0)+' → '+won(r.rent)+'　·　추가 부담 포함 '+won(d.rent0-r.day));
+  show('money','건물주의 부가세 제외 저녁 매출 '+won(r.room)+'에서 월세 인하 '+won(d.count*d.credit)+', 운영비 '+won(d.count*d.ownerCost)+', 관리료 '+won(r.fee)+'을 뺍니다.');
+  if(d.count)show('buyer',r.minimum&&r.minimum<=8?'한 팀이 매달 최소 '+r.minimum+'번 이용해야 건별 대관보다 저렴합니다.':'8회를 모두 써도 대체 공간보다 저렴해지지 않습니다.');
+ }catch(error){show('verdict',error.message);}
+}
+inputs.forEach(e=>e.addEventListener('input',render));
+el('reset').onclick=()=>{for(const e of inputs)e.value=e.id==='count'?'2':e.defaultValue;render()};
+render();
+</script></body></html>
