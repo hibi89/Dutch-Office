@@ -1,5 +1,16 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
+## 최신 · 사업모델 01
+
+**[출점과 유료 판매 보류](docs/cycle/DECISION.md)** · research/busan-pilot · 실행 코드 30d146fb21fe89a07ed5a59f707070a2a80e7243 · [GitHub Actions](https://github.com/hibi89/Dutch-Office/actions/runs/53112919643) PASS.
+
+- **판정**. 공개 호가에 적용한 24개월 모형이다. 세 건물에서 16석부터 면적상 한도까지 [424개 조건](experiments/cycle/results/fee_bounds.csv)을 비교했다. 기본 모집에서 경로마다 수수료를 따로 정한 상한도 64.74%였다. [보고서 원가와 편익](experiments/cycle/results/refined_window.csv) 재검증으로 월 16건에서의 최초 가격 구간을 철회했다. 실수요·거래 가능 여부는 미확인이다.
+- **구현**. DO-01~03 / SWU-01~03은 [별도 오프라인 계산기](demo/cycle.html)와 [건물별 CLI](experiments/cycle/README.md)로 보강했다. DO-04~08 / SWU-04~08은 [합성 지점 모형](docs/cycle/SERVICE.md)에서 신청·교체·장부·예약·명세·동의 배정을 실행했다. 실제 인증·결제 시스템과 물리 장비를 연결하지 않았다.
+- **검사**. Linux Python 50개, Node 8개와 C++ 경계·장부 검사를 통과했다. 기존 1차·2차와 부산 01 결과, [사업모델 01 CSV 37개](experiments/cycle/results/)가 오프라인으로 일치했다. 로컬에서는 물만골 단독 숫자 입력 144개 조건의 경로, 금액과 통과 수를 세 건물 비교와 대조했다. 동시 보정의 비교 개수는 다르다. 자동 검증은 공개 사이트의 현재 계약 조건과 고객 반응을 확인하지 않는다.
+- **완료 범위**. P0~P9 의사결정 한 차례, P7·P8은 서식과 모의 훈련까지다. 실제 접촉, 전문가의 건물별 법무·세무·안전 확인, 계약·결제·실운영, 상용 보안 검증·독립 감사와 배포는 NOT_RUN이다. 실사업성과 공식 구현 완료율은 UNASSESSED다. main 병합은 하지 않았다.
+
+## 1차 · 이전 기록
+
 연구 브랜치 research/busan-pilot · 1차 실험 코드 6e3555613ebb141926ec2f03abee4132c1015a7e · 기준 b32639ed00ad880daf754e8dab6fed05fa66b402.
 
 - DO-01~03 / SWU-01~03 구현 후보. 기존 E01 재현, E02~05 가격·공실·충격 및 E06~08의 합성 비교 수행. [관찰과 한계](docs/FINDINGS.md).

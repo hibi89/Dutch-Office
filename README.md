@@ -1,5 +1,15 @@
 # DutchOffice · 더치오피스
 
+## [부산 사업모델 01 · 출점과 유료 판매 보류](docs/cycle/DECISION.md)
+
+세입자·임대인·더치오피스가 동시에 이익을 얻을 수 있는지 검토했다. 월 24만 5천 원의 20석을 모두 채워도 세 건물 모두 임대인의 목표에 미달했다. 한 석씩 늘려 비교한 기본 조건에서는 물만골 30석의 간소 구독이 가장 나았다. 구독료를 경로마다 다르게 받을 수 있다고 해도 동시 통과율은 64.74%였다. 실제 수락·입금과 구분한 과거 호가 기반 실험이다.
+
+건물주의 **한 층 전환 판단서**는 무료 검토로 결론이 나면 거기서 끝낸다. 유료 분석의 고객 편익과 원가가 겹치는지 추가 증거가 필요하다. 조사한 건물에는 분석료를 권하지 않는다.
+
+[네 화면 계산기](demo/cycle.html) · [건물주용 한 장 예시](docs/cycle/FIELD.md) · [A~F 비교와 판단 근거](docs/cycle/DECISION.md) · [책임과 거래 검토](docs/cycle/RESPONSIBILITY.md) · [구현과 한계](docs/cycle/SERVICE.md) · [건물별 실행 방법](experiments/cycle/README.md)
+
+## 이전 조사와 가설
+
 **[부산 01 · 7개 생활권 호가와 서면·사상 20석 손익 비교](docs/BUSAN_01.md)**
 
 **[사업화 실행 계획 · P0~P9](docs/ROADMAP.md)** · [부산 시장 조사표](docs/BUSAN_RESEARCH.md)
@@ -31,13 +41,13 @@
 
 ## 직접 확인하기
 
-저장소를 내려받아 [demo/index.html](demo/index.html)을 브라우저에서 연다. 서버나 가입 없이 인원과 유예 조건을 바꿀 수 있다. 전체 테스트에는 Python 3.11 이상과 GNU g++(C++17)가 필요하다. 마지막 명령은 Node.js 20 이상을 쓴다.
+저장소를 내려받아 [demo/cycle.html](demo/cycle.html)을 브라우저에서 연다. 건물 손익, 보고서 사업, 추가 정보의 가치와 검증 근거를 전환할 수 있다. 입력을 전송하지 않는다. 기존 [demo/index.html](demo/index.html)은 위 400만 원 가설을 다룬다. 전체 테스트에는 Python 3.11 이상과 GNU g++(C++17)가 필요하다. 마지막 명령은 Node.js 20 이상을 쓴다.
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 python experiments/simulate.py
-node --test tests/demo.test.cjs
+node --test tests/demo.test.cjs tests/cycle.test.cjs
 ```
 
 합성 실험의 수치는 조건에 따른 계산 결과다. 실제 수요와 손익은 아직 확인하지 않았다.

@@ -1,6 +1,6 @@
 # 서비스 구현 설계
 
-현재 실행물은 오프라인 계산기와 합성 실험 CLI다. 아래는 후속 웹 서비스 명세다.
+[계산기](../demo/cycle.html), [경제 모형과 건물별 검산](../experiments/cycle/README.md), [SQLite 합성 운영](../experiments/cycle/rehearsal.py)을 로컬에서 실행한다. [구현 범위와 미검증 항목](cycle/SERVICE.md)에 역할별 입력·정산·예약과 복구 검사 결과를 정리했다. 아래 웹 API와 계정·조직 인증은 후속 설계다.
 
 ## 데이터 경계
 
