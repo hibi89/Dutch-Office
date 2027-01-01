@@ -1,6 +1,10 @@
 # 더치오피스 현황 · 2027-01-01 KST
 
-## 최신 · 사업모델 01
+## 최신 · [2027 연말 검증 설계](docs/cycle/LAUNCH2027.md)
+
+research/busan-pilot · 코드 1888f558b8ef9174bf54cb23f6e65f99a8d02d3d · [Actions PASS](https://github.com/hibi89/Dutch-Office/actions/runs/53113985769). Python 53개, Node 8개와 C++ 검사, 기존 실험 및 [연말 검산](tests/test_launch2027.py) 4개 CSV 87행 재현. 유료 시험·현장·거래·배포 NOT_RUN. 실사업성 UNASSESSED. 월별 표기는 연말 목표를 위한 조건부 역산이다.
+
+## 사업모델 01
 
 **[출점과 유료 판매 보류](docs/cycle/DECISION.md)** · research/busan-pilot · 실행 코드 30d146fb21fe89a07ed5a59f707070a2a80e7243 · [GitHub Actions](https://github.com/hibi89/Dutch-Office/actions/runs/53112919643) PASS.
 

@@ -1,6 +1,10 @@
 # 인계 · 2027-01-01 KST
 
-## 최신 · 부산 사업모델 01 의사결정
+## 최신 · 2027 연말 검증 설계
+
+[설계와 판정표](docs/cycle/LAUNCH2027.md) · [결과](experiments/cycle/plan2027/) · 실행 코드 1888f558b8ef9174bf54cb23f6e65f99a8d02d3d. 다음 작업은 무료 대안과 독립된 비용 검토 가치, 고객 자료가 없는 모의 검토의 재작업 포함 원가부터 확인한다. 미래 수익 예측과 증빙 대조는 별개다. 연말 목표는 출시 여부 결정이며 실거래 권한을 부여하지 않는다.
+
+## 부산 사업모델 01 의사결정
 
 hibi89/Dutch-Office · research/busan-pilot. 기준 95daf59c0bf074e13a825448991c764c2499bc91 → 재현 코드 30d146fb21fe89a07ed5a59f707070a2a80e7243. [판정과 철회한 결론](docs/cycle/DECISION.md) · [건물별 실행](experiments/cycle/README.md) · [검증 서식](docs/cycle/FIELD.md) · [책임 검토](docs/cycle/RESPONSIBILITY.md). 아래의 1차·2차·부산 01 지시는 해당 시점의 기록이다.
 
